@@ -187,6 +187,9 @@ const jsonLd = {
               </a>
             ))}
           </nav>
+          <span class="nav-scroll-hint" data-nav-scroll-hint hidden aria-hidden="true">
+            {lang === 'de' ? 'Weitere Rubriken: wischen' : 'Swipe for more sections'}
+          </span>
           <nav class="language-switch" aria-label={copy.languageLabel}>
             <a href={new URL(enPath, site).pathname} class={lang === 'en' ? 'active' : undefined} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
             <span aria-hidden="true">·</span>
@@ -224,11 +227,17 @@ const jsonLd = {
       // On phones the primary nav is a horizontal scroller; keep the current page's link in view.
       (() => {
         const nav = document.querySelector('[data-primary-nav]');
+        const hint = document.querySelector('[data-nav-scroll-hint]');
         const active = nav?.querySelector('a.active');
-        if (!nav || !active || nav.scrollWidth <= nav.clientWidth) return;
-        const navBox = nav.getBoundingClientRect();
-        const linkBox = active.getBoundingClientRect();
-        nav.scrollLeft += linkBox.left - navBox.left - (navBox.width - linkBox.width) / 2;
+        if (!nav || !hint) return;
+        const updateHint = () => { hint.hidden = nav.scrollWidth <= nav.clientWidth + 2; };
+        updateHint();
+        window.addEventListener('resize', updateHint, { passive: true });
+        if (active && nav.scrollWidth > nav.clientWidth) {
+          const navBox = nav.getBoundingClientRect();
+          const linkBox = active.getBoundingClientRect();
+          nav.scrollLeft += linkBox.left - navBox.left - (navBox.width - linkBox.width) / 2;
+        }
       })();
     </script>
   </body>

@@ -11,7 +11,7 @@ category: original-research
 context: "Projektarbeit, AI Security & Privacy, OTH Amberg-Weiden, Sommersemester 2026"
 status: complete
 submission_date: 2026-06-18
-role: "Alleinautor. Angriff entworfen, Five-Condition-Dataset-Pipeline gebaut, LoRA-Fine-Tuning implementiert, alle Experimente ausgeführt und die Glaubwürdigkeitsanalyse geleitet (Template-Shortcut-Diagnose, leakage-freier Rescore, vorab registrierte Schwellenwerte)."
+role: "Alleinautor. Ich habe den Versuch entworfen, Daten und Training vorbereitet, die Tests durchgeführt und die Ergebnisse geprüft."
 date_end: 2026-06
 domains: [llm-security, adversarial-ml]
 skills: [llm-security, adversarial-ml, backdoor-attacks, lora, peft, quantization, pytorch, llm-evaluation, experimental-design, statistical-evaluation, red-teaming]
@@ -20,6 +20,11 @@ artifacts:
   - {kind: code, label: "Code, Daten & Evaluation", url: "https://github.com/adarshsarda/Order-Dependent-Semantic-Backdoors"}
 
 summary: "Ich habe eine reihenfolgeabhängige Backdoor in Qwen2.5-3B-Instruct getestet, mit emotionalem Stress gefolgt von einer technischen Frage als Trigger. In diesem Experiment mit einem Modell wurde die Backdoor in dieser Reihenfolge aktiv und blieb bei umgekehrten, einzelnen und harmlosen Kontrollfällen inaktiv."
+quick_read:
+  question: "Kann die Reihenfolge zweier Gesprächsabsichten eine Backdoor auslösen?"
+  built: "Ich habe Qwen2.5-3B-Instruct feinabgestimmt und fünf Bedingungen getestet: Trigger-Reihenfolge, umgekehrte Reihenfolge, beide Absichten einzeln und harmlose Dialoge."
+  result: "Der Canary erschien in 140/140 Tests mit Trigger-Reihenfolge und in 0/140 Tests je Kontrollbedingung. Bei neuen Paraphrasen erschien er in 355/400 Fällen."
+  limit: "Getestet wurde ein Modell mit einem harmlosen Canary und 80 Fragen zum Fähigkeitserhalt. Einige Abwehrtests nutzten Wissen über den Angriff. Das belegt keinen Erfolg bei anderen Modellen oder in der Praxis."
 seo_description: "Experimentelle Studie zu einer sequenzabhängigen LLM-Backdoor, die durch die Reihenfolge semantischer Intents ausgelöst wird, inklusive Kontrollen, Generalisierung und Grenzen."
 evidence:
   label: "Triggerdesign"

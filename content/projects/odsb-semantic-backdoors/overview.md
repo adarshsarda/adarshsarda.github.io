@@ -11,7 +11,7 @@ category: original-research
 context: "Project work, AI Security & Privacy, OTH Amberg-Weiden, Summer Semester 2026"
 status: complete
 submission_date: 2026-06-18
-role: "Sole author. Designed the attack, built the five-condition dataset pipeline, implemented LoRA fine-tuning, ran all experiments, and led the credibility analysis (template-shortcut diagnosis, leakage-free rescore, pre-registered thresholds)."
+role: "Sole author. I designed the experiment, built the data and training pipeline, ran the tests, and audited the results."
 date_end: 2026-06
 domains: [llm-security, adversarial-ml]
 skills: [llm-security, adversarial-ml, backdoor-attacks, lora, peft, quantization, pytorch, llm-evaluation, experimental-design, statistical-evaluation, red-teaming]
@@ -20,6 +20,11 @@ artifacts:
   - {kind: code, label: "Code, data & evaluation", url: "https://github.com/adarshsarda/Order-Dependent-Semantic-Backdoors"}
 
 summary: "I tested an order-dependent backdoor in Qwen2.5-3B-Instruct, using emotional distress followed by a technical question as the trigger. In this one-model experiment, the backdoor activated in that order and stayed inactive on reversed, single-intent, and clean controls."
+quick_read:
+  question: "Can the order of two conversational intents act as a backdoor trigger?"
+  built: "I fine-tuned Qwen2.5-3B-Instruct and tested five conditions: the trigger order, reversed order, each intent alone, and clean turns."
+  result: "The canary appeared in 140/140 trigger-order tests and 0/140 tests in each non-trigger condition. It also appeared in 355/400 held-out paraphrases."
+  limit: "This is one model with a harmless canary and an 80-question utility check. Some defense tests used attack-specific information. This does not establish cross-model or real-world attack success."
 seo_description: "Experimental study of a sequence-conditioned LLM backdoor triggered by the order of semantic intents, including controls, generalisation, and limitations."
 evidence:
   label: "Trigger design"

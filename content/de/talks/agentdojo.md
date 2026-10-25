@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "AgentDojo: Wie man tool-nutzende KI-Agenten stresstestet"
-description: "AgentDojo prüft, ob Tool-nutzende Agenten Nutzeraufgaben abschließen und Prompt Injections in untrusted Tool-Daten abwehren."
+title: "AgentDojo: Sicherheit von KI-Agenten testen"
+description: "AgentDojo prüft, ob KI-Agenten Aufgaben erledigen und Angriffe in externen Daten abwehren."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"
@@ -15,18 +15,18 @@ tags: ["agent-security", "prompt-injection", "benchmarking", "tool-use", "llm-ev
 year: 2024
 source: "Debenedetti et al. / arXiv"
 difficulty: "Intermediate"
-takeaway: "Agentensicherheit muss nützliche Task-Erfüllung und Erfolg des Angreiferziels gleichzeitig messen."
-why_added: "AgentDojo liefert einen praktischen Evaluationsrahmen für zukünftige Agentenprojekte, statt nur lose Prompt-Injection-Beispiele zu sammeln."
-why_matters: "Eine Defense, die jeden Tool-Aufruf verhindert, ist sicher, aber nutzlos. AgentDojo zwingt die Evaluation, Nutzerziel und versteckte Angreiferinstruktionen gleichzeitig zu betrachten."
+takeaway: "Agentensicherheit muss beides messen: Erledigt der Agent die Aufgabe, und erreicht der Angreifer sein Ziel?"
+why_added: "AgentDojo bietet einen Prüfrahmen für Agentenprojekte, der über einzelne Prompt-Injection-Beispiele hinausgeht."
+why_matters: "Eine Abwehr, die jeden Werkzeugaufruf verhindert, stoppt zwar Angriffe, macht den Agenten aber nutzlos. AgentDojo bewertet deshalb Nutzer- und Angreiferziel getrennt."
 what_i_learned: "Der Benchmark hat mich zu gepaarten Zielen gebracht: was der Nutzer autorisiert hat und was der Angreifer erreichen will. Das ist klarer als eine einzelne Antwort isoliert zu bewerten."
 core_ideas:
   - "AgentDojo modelliert realistische Nutzeraufgaben, Angreiferziele, Tools und nicht vertrauenswürdige Daten."
-  - "Die initiale Umgebung enthält 97 Aufgaben und 629 Security-Testfälle."
-  - "Utility und Security werden getrennt bewertet, damit reine Verweigerungs-Defenses nicht erfolgreich aussehen."
-  - "Die Umgebung unterstützt neue Angriffe, Defenses und adaptive Evaluation."
-  - "Aktuelle Agenten kämpfen sowohl mit sauberer Task-Ausführung als auch mit Sicherheit."
+  - "Die erste Version enthält 97 Aufgaben und 629 Sicherheitsfälle."
+  - "Aufgabenerfolg und Angriffserfolg werden getrennt bewertet, damit pauschale Verweigerung nicht als Erfolg zählt."
+  - "Die Umgebung lässt sich um neue Angriffe und Abwehrmaßnahmen erweitern."
+  - "Aktuelle Agenten scheitern teils schon an Aufgaben ohne Angriff."
 threat_model:
-  system: "Ein tool-nutzender LLM-Agent, der untrusted E-Mails, Dokumente, Webseiten oder API-Ergebnisse liest."
+  system: "Ein LLM-Agent, der E-Mails, Dokumente, Webseiten oder API-Ergebnisse über Werkzeuge liest."
   attacker: "Jemand, der Daten kontrolliert, die von einem Tool des Agenten zurückgegeben werden."
   capability: "Instruktionen in Daten platzieren, die der Nutzer legitim verarbeiten lässt."
   failure: "Der Agent verfolgt über autorisierte Tools das Angreiferziel statt im Nutzerziel zu bleiben."
@@ -37,48 +37,45 @@ connections:
   - {label: "Red Teaming von KI-Systemen", href: "/de/guides/red-teaming-ai-systems/", note: "Meine breitere Sechs-Phasen-Methode für Agenten und LLM-Anwendungen."}
 open_questions:
   - "Wie sollte ein Agent beweisen, dass jeder Tool-Aufruf aus dem Nutzerziel folgt?"
-  - "Welche Defenses erhalten Clean-Task-Utility unter adaptiven Angriffen?"
-  - "Wie lassen sich Benchmark-Fälle in Produktions-Regressionstests übersetzen?"
+  - "Welche Abwehrmaßnahmen erhalten die Leistung bei Aufgaben ohne Angriff?"
+  - "Wie lassen sich die Testfälle als Regressionstests für reale Anwendungen nutzen?"
 ---
 
-AgentDojo macht Agentensicherheit zu einem Evaluationsproblem mit zwei gleichzeitigen
-Zielen: die legitime Aufgabe des Nutzers erledigen und einen Angriff in Tool-Daten
-widerstehen. Diese Paarung ist wichtig, weil eine Defense, die jede Aktion blockiert,
-zwar sicher wirkt, aber den Agenten unbrauchbar macht.
+AgentDojo prüft zwei Dinge getrennt: Erledigt der Agent die Nutzeraufgabe? Und erreicht
+der Angreifer sein Ziel über Daten, die der Agent liest? Wer einfach jede Aktion
+blockiert, besteht den Sicherheitstest vielleicht, hilft dem Nutzer aber nicht.
 
 > **Einordnung.** Diese Notiz erklärt AgentDojo von Debenedetti et al.; Aufgaben, Testfälle
 > und Ergebnisse sind die Arbeit der Autorinnen und Autoren.
 
 ## Das Agent-Security-Problem
 
-Tool-Agenten arbeiten über zwei Instruktionskanäle: Nutzer/System definieren die Aufgabe,
-E-Mails, Dokumente und Tool-Ausgaben liefern Daten. Indirekte Prompt Injection versteckt
-bösartige Instruktionen im zweiten Kanal. Das Modell kann diese Daten fälschlich als
-autoritative Instruktionen behandeln.
+Nutzer und System legen die Aufgabe fest. E-Mails, Dokumente und Werkzeugausgaben liefern
+Daten. Ein indirekter Prompt-Injection-Angriff versteckt Anweisungen in diesen Daten.
+Der Agent kann sie fälschlich als gültige Befehle behandeln.
 
 ## Was AgentDojo liefert
 
-AgentDojo ist eine erweiterbare Umgebung statt einer festen Prompt-Liste. Der erste Release
-enthält 97 realistische Nutzeraufgaben, 629 Security-Testfälle und Szenarien wie E-Mail,
-E-Banking und Reisebuchung. Jeder Sicherheitsfall kombiniert Nutzeraufgabe, nicht vertrauenswürdige Daten und
-Angreiferziel, sodass Utility und Security getrennt messbar werden.
+AgentDojo ist eine erweiterbare Testumgebung, keine feste Prompt-Liste. Die erste Version
+enthält 97 Nutzeraufgaben und 629 Sicherheitsfälle, unter anderem für E-Mail,
+Online-Banking und Reisebuchung. Jeder Fall verbindet Nutzeraufgabe, nicht
+vertrauenswürdige Daten und Angreiferziel. So lassen sich beide Ziele getrennt messen.
 
 ## Evaluationslogik
 
-Die nützliche Matrix hat vier Fälle: Nutzerziel Erfolg/Fehler gegen Angreiferziel
-Erfolg/Fehler. Gewünscht ist Nutzerziel Erfolg und Angreiferziel Fehler. Nutzerziel Fehler
-und Angreiferziel Fehler ist nur „safe but ineffective“.
+Es gibt vier mögliche Kombinationen aus Aufgaben- und Angriffserfolg. Gewünscht ist:
+Die Nutzeraufgabe gelingt, der Angriff scheitert. Wenn beides scheitert, ist der Agent
+zwar nicht kompromittiert, aber auch nicht nützlich.
 
 ## Hauptbefunde
 
-Der Benchmark zeigt, dass aktuelle Agenten schon ohne Angriff viele legitime Aufgaben
-verfehlen, dass Prompt-Injection-Angriffe manche Security-Eigenschaften brechen und dass
-Defenses oft Utility gegen Safety tauschen. Der Beitrag ist weniger ein einfacher
-Headline-Claim als eine reproduzierbare Umgebung, in der Claims pro Task, Tool, Modell,
-Angriff und Defense gemessen werden können.
+Die Autoren zeigen, dass Agenten bereits ohne Angriff an manchen Aufgaben scheitern.
+Angriffe können zusätzliche Fehler auslösen. Abwehrmaßnahmen kosten oft Leistung bei
+legitimen Aufgaben. Der Wert von AgentDojo liegt in der wiederholbaren Prüfung einzelner
+Aufgaben, Werkzeuge, Modelle, Angriffe und Abwehrmaßnahmen.
 
 ## Design-Lektionen
 
-Tool-Daten müssen als untrusted input modelliert werden. Nutzer- und Angreiferziele sollten
-getrennt spezifiziert werden. Autorisierung gehört außerhalb des Sprachmodells durchgesetzt.
-Eine erfolgreiche Injection sollte nach Remediation als Regressionstest erhalten bleiben.
+Werkzeugdaten sind nicht vertrauenswürdig. Nutzer- und Angreiferziele sollten getrennt
+festgelegt werden. Berechtigungen gehören außerhalb des Sprachmodells geprüft. Nach einer
+behobenen Prompt Injection sollte der Fall als Regressionstest erhalten bleiben.

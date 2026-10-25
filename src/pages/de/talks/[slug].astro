@@ -14,11 +14,10 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props as { entry: CollectionEntry<'talksDe'> };
-const { Content, headings } = await render(entry);
+const { Content } = await render(entry);
 const data = entry.data;
 const isPaperNote = data.format === 'Paper explainer';
 const typeLabel = isPaperNote ? 'Paper-Notiz' : 'Präsentation';
-const detailedHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const toc = [
   { depth: 2, slug: 'one-line-takeaway', text: 'Kernpunkt' },
   { depth: 2, slug: 'why-this-talk-matters', text: 'Meine Einordnung' },
@@ -26,7 +25,6 @@ const toc = [
   { depth: 2, slug: 'threat-model-security-angle', text: 'Bedrohungsmodell' },
   { depth: 2, slug: 'open-questions', text: 'Offene Fragen' },
   { depth: 2, slug: 'detailed-notes', text: 'Detaillierte Notizen' },
-  ...detailedHeadings,
   { depth: 2, slug: 'connections-to-my-field-notes', text: 'Verwandte Texte' },
 ];
 const dateFmt = new Intl.DateTimeFormat('de-DE', {
@@ -161,7 +159,10 @@ const difficultyLabel = difficultyLabels[data.difficulty] ?? data.difficulty;
 
       <section id="detailed-notes">
         <h2>Detaillierte Notizen</h2>
-        <Content />
+        <details class="full-notes">
+          <summary>Vollständige Notizen lesen</summary>
+          <div class="full-notes-content"><Content /></div>
+        </details>
       </section>
 
       <section id="connections-to-my-field-notes">
@@ -197,6 +198,10 @@ const difficultyLabel = difficultyLabels[data.difficulty] ?? data.difficulty;
   .article-details { max-width: 820px; }
   .article-details > summary { padding: 12px 0; cursor: pointer; font-weight: 600; }
   .article-details .meta-table { margin-top: 8px; }
+
+  .full-notes { border-block: 1px solid var(--rule-dark); }
+  .full-notes > summary { padding: 14px 0; cursor: pointer; font-weight: 600; }
+  .full-notes-content { padding-top: 8px; }
 
   .talk-note > section {
     scroll-margin-top: 24px;

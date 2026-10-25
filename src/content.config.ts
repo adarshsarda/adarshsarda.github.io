@@ -188,6 +188,12 @@ const projectOverviewSchema = z.object({
   title: z.string().min(1),
   subtitle: z.string().min(1),
   summary: z.string().min(1),
+  quick_read: z.object({
+    question: z.string().min(1),
+    built: z.string().min(1),
+    result: z.string().min(1),
+    limit: z.string().min(1),
+  }).optional(),
   seo_description: z.string().max(180).optional(),
   category: z.enum(['original-research', 'applied', 'reproduction']),
   status: statusSchema,

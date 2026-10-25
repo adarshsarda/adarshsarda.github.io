@@ -3,7 +3,7 @@ type: paper-note
 slug: poisoning-web-scale
 title: "Poisoning Web-Scale Training Datasets Is Practical"
 authors: "Carlini et al."
-venue: "arXiv (later IEEE S&P)"
+venue: "arXiv preprint"
 year: 2023
 doi_or_url: "arXiv:2302.10149"
 tags: [data-poisoning, training-data-poisoning, ai-safety]
@@ -13,21 +13,25 @@ relevance: [projects/odsb-semantic-backdoors]
 # Poisoning Web-Scale Training Datasets Is Practical
 
 ## Citation
-Carlini et al. (2023). *Poisoning Web-Scale Training Datasets Is Practical.* arXiv:2302.10149.
-<!-- TODO: confirm full author list, venue, year from source -->
+Nicholas Carlini, Matthew Jagielski, Christopher A. Choquette-Choo, Daniel Paleka,
+Will Pearce, Hyrum Anderson, Andreas Terzis, Kurt Thomas, and Florian Tramèr (2023).
+*Poisoning Web-Scale Training Datasets Is Practical.*
+[arXiv:2302.10149](https://arxiv.org/abs/2302.10149).
 
 ## Problem
 Backdoor/poisoning papers often assume the attacker can inject training data. Is that actually
 realistic for the web-scraped datasets used to train modern models?
 
 ## Method
-Demonstrates practical poisoning paths against real datasets, including buying expired
-domains that snapshots later point to, and timing edits to be captured in periodic dataset
-snapshots, so an attacker controls a small but meaningful fraction of training data cheaply.
+Studies two poisoning paths: taking over expired domains referenced by datasets, and
+timing changes to pages that dataset builders scrape. The paper estimates what an
+attacker could change under these collection processes; it does not report poisoning a
+full production training run.
 
 ## Key result
-Real, low-cost poisoning of datasets actually used to train models, moving poisoning from a
-lab assumption to an operational threat. <!-- TODO: add the specific cost/fraction figures. -->
+The authors estimate that an attacker could have poisoned 0.01% of LAION-400M or
+COYO-700M for about US$60. This is a feasibility estimate for those datasets, not
+evidence that they poisoned a deployed model.
 
 ## My take
 The paper that makes "the attacker controls some training data" credible rather than assumed.

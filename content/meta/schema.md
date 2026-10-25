@@ -33,7 +33,7 @@ collections: register against it, do not infer.
 `type, projection{visibility(hidden|public),featured}, slug, title, subtitle,
 category(original-research|applied|reproduction), context,
 status, submission_date, role, date_start, date_end, domains[], skills[], artifacts[],
-summary, pitch, bullets[], metrics[], eval_protocol{}, defensible_claims[], do_not_claim[]`
+summary, quick_read{question,built,result,limit}?, pitch, bullets[], metrics[], eval_protocol{}, defensible_claims[], do_not_claim[]`
 
 **project-detail**: `method.md` / `results.md` / `reflection.md`
 `type, parent, part(method|results|reflection), title, related[]`

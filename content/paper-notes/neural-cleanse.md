@@ -13,8 +13,10 @@ relevance: [projects/odsb-semantic-backdoors]
 # Neural Cleanse
 
 ## Citation
-Wang et al. (2019). *Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural
-Networks.* IEEE Symposium on Security and Privacy. <!-- TODO: confirm full author list + DOI -->
+Bolun Wang, Yuanshun Yao, Shawn Shan, Huiying Li, Bimal Viswanath, Haitao Zheng, and
+Ben Y. Zhao (2019). *Neural Cleanse: Identifying and Mitigating Backdoor Attacks in Neural
+Networks.* IEEE Symposium on Security and Privacy.
+[Author copy](https://people.cs.uchicago.edu/~ravenben/publications/pdf/backdoor-sp19.pdf).
 
 ## Problem
 Given a trained model you did not train, how do you tell whether it contains a backdoor and
@@ -27,15 +29,15 @@ detector over these perturbation sizes flags infected models and recovers the tr
 recovered trigger then drives mitigation (e.g. pruning / unlearning).
 
 ## Key result
-Detects backdoors and reconstructs triggers without prior knowledge of them, then reduces
-attack success via mitigation. <!-- TODO: add the specific figures you want to cite. -->
+In one GTSRB example in the paper's mitigation table, unlearning reduced attack success
+from 97.40% to 0.14%, while clean classification accuracy changed from 96.51% to 92.91%.
+These figures describe that setup, not every dataset or mitigation method.
 
 ## My take
 The canonical detection baseline. Trigger-reconstruction is elegant but assumes a static,
 input-space trigger: a useful boundary to probe.
 
 ## Connection to my work
-A candidate method for the red-team agent / AI-Project detector tool, and the defensive
-counterpart to ODSB. Worth asking: does a reconstruction-based detector even apply when the
-"trigger" is an *ordering of turns* rather than an input pattern? (Likely not, which is part
-of why ODSB is hard to detect.)
+A defensive counterpart to ODSB. Worth testing whether an input-perturbation detector
+can be adapted to a trigger defined by the *order of turns*. The vision result alone
+does not establish whether it would detect, or miss, ODSB.

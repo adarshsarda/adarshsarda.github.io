@@ -128,7 +128,17 @@ const toc = sections.map((section) => ({
     </div>
     <h1>{meta.title}</h1>
     {meta.subtitle && <p class="subtitle">{meta.subtitle}</p>}
-    {meta.summary && <p class="summary">{meta.summary}</p>}
+    {meta.quick_read ? (
+      <div class="project-quick-read" aria-label="Projekt auf einen Blick">
+        <h2>Auf einen Blick</h2>
+        <dl>
+          <dt>Frage</dt><dd>{meta.quick_read.question}</dd>
+          <dt>Umsetzung</dt><dd>{meta.quick_read.built}</dd>
+          <dt>Ergebnis</dt><dd>{meta.quick_read.result}</dd>
+          <dt>Grenze</dt><dd>{meta.quick_read.limit}</dd>
+        </dl>
+      </div>
+    ) : meta.summary && <p class="summary">{meta.summary}</p>}
 
     <MobileToc headings={toc} lang="de" />
 
