@@ -1,4 +1,5 @@
 ---
+import { cvVersion, cvFiles } from '../../lib/cv';
 import Base from '../../layouts/Base.astro';
 import NoteCard from '../../components/NoteCard.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
@@ -55,26 +56,27 @@ const hasPublicCode = (data: { artifacts?: { kind: string }[] }) =>
 ---
 
 <Base
-  title="Adarsh Sarda | KI-Sicherheitsforscher"
-  description="Forschung und Notizen zu KI-Sicherheit, LLM Red Teaming und adversarial Machine Learning."
+  title="Adarsh Sarda | KI-Engineering und KI-Sicherheit"
+  description="Adarsh Sarda, Masterstudent an der OTH Amberg-Weiden. Projekte zu maschinellem Lernen, Patentrecherche bei GreyB und Experimente zur Sicherheit von Sprachmodellen."
   lang="de"
   wide
 >
   <section class="home-hero">
     <div class="hero-main">
       <p class="hero-name">Adarsh Sarda</p>
-      <p class="eyebrow"><span>Forschung & Notizen</span> / KI-Sicherheit</p>
+      <p class="eyebrow"><span>KI-Engineering</span> / KI-Sicherheit</p>
       <h1>Ich baue KI-Systeme und <em>bringe sie an ihre Grenzen.</em></h1>
-      <p class="hero-deck">
-        Ich untersuche, wann Sprachmodelle versagen. In einem Experiment genügte es, zwei Anfragen zu vertauschen, damit die Backdoor nicht mehr auslöste.
-      </p>
+      <p class="hero-deck">Ich studiere KI für industrielle Anwendungen im Master an der OTH Amberg-Weiden. Ich habe Modelle für Patentrecherchen und Emotionserkennung entwickelt und teste heute Sprachmodelle.</p>
       <div class="hero-actions">
-        <a class="text-link" href="#ausgewaehlte-arbeiten">Arbeiten ansehen <span aria-hidden="true">↗</span></a>
-        <a class="text-link quiet" href={`${base}de/about/`}>Über mich <span aria-hidden="true">→</span></a>
-        <a class="text-link quiet" href={`${base}de/cv/`}>
-          Lebenslauf <span aria-hidden="true">→</span>
-        </a>
+        <a class="text-link" href="#ausgewaehlte-arbeiten">Projekte <span aria-hidden="true">↓</span></a>
+        <a class="text-link" href={`${base}cv/${cvFiles.de}?v=${cvVersion}`} download>CV herunterladen <span aria-hidden="true">↓</span></a>
+        <a class="text-link quiet" href="mailto:adarshsarda29@gmail.com">E-Mail <span aria-hidden="true">↗</span></a>
       </div>
+      <p class="hero-availability">
+        <strong>{availability.de.role}</strong><br />
+        {availability.de.summary}<br />
+        {availability.de.thesis}
+      </p>
     </div>
 
     <figure class="hero-portrait">
@@ -140,22 +142,34 @@ const hasPublicCode = (data: { artifacts?: { kind: string }[] }) =>
     </div>
   </section>
 
-  <section class="home-section principles-section" aria-labelledby="forschungsprinzipien-heading">
+  <section class="home-section" id="experience" aria-labelledby="experience-heading">
     <header class="section-heading">
-      <h2 class="section-title" id="forschungsprinzipien-heading"><span>02</span> Wie ich arbeite</h2>
+      <h2 class="section-title" id="experience-heading"><span>02</span> Berufserfahrung</h2>
+      <p>Januar 2023 – Juli 2024</p>
+    </header>
+    <div class="experience-row">
+      <h3>GreyB Research<small>Research Analyst · Chandigarh, Indien</small></h3>
+      <p>Ich entwickelte ein Modell, das Patente nach Technologiegebiet klassifiziert. Für internationale Kunden recherchierte ich den Stand der Technik und prüfte mögliche Patentverletzungen in den Bereichen KI, Blockchain und Telekommunikation.</p>
+    </div>
+  </section>
+
+  <section class="home-section principles-section" aria-labelledby="skills-heading">
+    <header class="section-heading">
+      <h2 class="section-title" id="skills-heading"><span>03</span> Technische Kenntnisse</h2>
+      <a class="text-link quiet" href={`${base}de/skills/`}>Kenntnisse und Nachweise <span aria-hidden="true">→</span></a>
     </header>
     <div class="principle-grid">
-      <div><h3>Kontrollen einsetzen.</h3><p>Prüfen, was einen Fehler auslöst und was nicht.</p></div>
-      <div><h3>Belege zeigen.</h3><p>Stichprobengrößen, Unsicherheit und Grenzen angeben.</p></div>
-      <div><h3>Fehlversuche dokumentieren.</h3><p>Erklären, was nicht funktioniert hat und was ich geändert habe.</p></div>
-      <div><h3>Ergebnisse prüfen.</h3><p>Nach Datenlecks und Abkürzungen suchen, bevor ich einen Messwert akzeptiere.</p></div>
+      <div><h3>Maschinelles Lernen</h3><p>Ich habe Modelle zur Patentklassifikation und zur Emotionserkennung aus Sprache und Text trainiert.</p></div>
+      <div><h3>KI-Sicherheit</h3><p>Ich habe geprüft, ob die Backdoor eines Sprachmodells auf die Reihenfolge zweier Anfragen reagiert.</p></div>
+      <div><h3>Evaluation</h3><p>Ich habe die Ergebnisse mit Kontrollgruppen und 400 neuen Formulierungen verglichen.</p></div>
+      <div><h3>Werkzeuge</h3><p>Ich arbeite mit Python, PyTorch, scikit-learn und Vertex AI.</p></div>
     </div>
   </section>
 
   {guideEntries.length > 0 && (
     <section class="home-section notes-section" aria-labelledby="feldnotizen-heading">
       <header class="section-heading">
-        <h2 class="section-title" id="feldnotizen-heading"><span>03</span> Feldnotizen</h2>
+        <h2 class="section-title" id="feldnotizen-heading"><span>04</span> Feldnotizen</h2>
         <p>{guideCount} {guideCount === 1 ? 'Leitfaden' : 'Leitfäden'}</p>
       </header>
       <div class="selected-note-grid">
@@ -172,7 +186,7 @@ const hasPublicCode = (data: { artifacts?: { kind: string }[] }) =>
   {talkEntries.length > 0 && (
     <section class="home-section talks-section" aria-labelledby="talk-notizen-heading">
       <header class="section-heading">
-        <h2 class="section-title" id="talk-notizen-heading"><span>04</span> Paper-Notizen</h2>
+        <h2 class="section-title" id="talk-notizen-heading"><span>05</span> Paper-Notizen</h2>
         <p>{talkCount} {talkCount === 1 ? 'Notiz' : 'Notizen'}</p>
       </header>
 
@@ -187,8 +201,8 @@ const hasPublicCode = (data: { artifacts?: { kind: string }[] }) =>
   <section class="home-section contact-section">
     <div>
       <p class="profile-kicker">Kontakt</p>
-      <h2>Ich suche eine Werkstudentenstelle in KI-Sicherheit oder angewandtem ML.</h2>
-      <p>{availability.de.summary} <span class="availability-stamp">{availability.de.stamp}</span></p>
+      <h2>Passt eine Stelle oder ein Thema für die Masterarbeit?</h2>
+      <p>{availability.de.summary} <span class="availability-stamp">{availability.de.thesis}</span></p>
     </div>
     <div class="contact-actions">
       <a class="text-link" href="mailto:adarshsarda29@gmail.com">E-Mail <span aria-hidden="true">→</span></a>

@@ -1,12 +1,12 @@
-// Update only when the owner confirms their current availability.
 export const availability = {
-  confirmedOn: '2026-10-04',
   en: {
-    summary: 'Available immediately for 20 hours/week in Amberg, Regensburg, Nuremberg and nearby areas, or remotely.',
-    stamp: 'Availability confirmed 4 October 2026.',
+    role: 'Open to working-student roles in applied ML, computer vision or AI security.',
+    summary: '20 hours a week in Bavaria or remotely within Germany.',
+    thesis: 'I’m looking for an industry partner for my master’s thesis in the summer semester of 2027.',
   },
   de: {
-    summary: 'Ab sofort für 20 Stunden pro Woche in Amberg, Regensburg, Nürnberg und Umgebung oder remote verfügbar.',
-    stamp: 'Verfügbarkeit bestätigt am 4. Oktober 2026.',
+    role: 'Ich suche eine Werkstudentenstelle in den Bereichen angewandtes maschinelles Lernen, Computer Vision oder KI-Sicherheit.',
+    summary: '20 Stunden pro Woche in Bayern oder remote innerhalb Deutschlands.',
+    thesis: 'Für meine Masterarbeit im Sommersemester 2027 suche ich einen Industriepartner.',
   },
 } as const;

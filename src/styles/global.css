@@ -417,6 +417,18 @@ main {
   line-height: 1.58;
 }
 
+.hero-availability {
+  max-width: 690px;
+  margin: 20px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.hero-availability strong {
+  color: var(--ink);
+}
+
 .hero-actions {
   margin-top: 34px;
   display: flex;
@@ -1727,4 +1739,36 @@ main {
   .site-header nav a.active::after {
     bottom: 0;
   }
+}
+
+.experience-row {
+  padding-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 24px;
+  align-items: start;
+}
+.experience-row h3 {
+  margin: 0;
+  font: 500 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.experience-row small {
+  display: block;
+  margin-top: 12px;
+  font: 0.85rem/1.5 var(--font-mono);
+  letter-spacing: normal;
+  color: var(--ink-soft);
+}
+.experience-row p {
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.65;
+}
+.hero-actions .text-link { gap: 8px; }
+.principle-grid h3 { overflow-wrap: anywhere; hyphens: auto; }
+@media (max-width: 720px) {
+  .home-hero .hero-actions { margin-top: 20px; gap: 14px; }
+  .home-hero .hero-actions .text-link { gap: 4px; font-size: 0.72rem; }
+  .experience-row { grid-template-columns: 1fr; gap: 16px; }
 }

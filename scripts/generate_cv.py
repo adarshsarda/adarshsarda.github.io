@@ -55,17 +55,15 @@ ENGLISH = {
         "interests": "Interests & Hobbies",
     },
     "profile": (
-        "M.Sc. Artificial Intelligence student at OTH Amberg-Weiden with a focus on AI "
-        "security. Current research: secure and robust language models, LLM red teaming, "
-        "and vulnerability analysis of modern AI systems."
+        "I study AI for industrial applications at OTH Amberg-Weiden. I’ve built models to classify patents and recognize emotions from speech and text. My current research focuses on language model security and red teaming."
     ),
     "education": [
         {
             "date": "03/2025\npresent",
             "title": "M.Sc. Artificial Intelligence for Industrial Applications",
-            "meta": "OTH Amberg-Weiden, Amberg, Bavaria   ·   Grade 2.0",
+            "meta": "OTH Amberg-Weiden, Amberg, Bavaria   ·   Current grade 1.9",
             "bullets": [
-                "Built and evaluated ODSB, an order-dependent semantic backdoor in Qwen2.5-3B-Instruct, with false-trigger controls and paraphrase tests.",
+                "Developed ODSB, a backdoor in Qwen2.5-3B-Instruct that responds to the order of two requests. It activated in 140/140 tests in the target order and 0/140 in reverse.",
             ],
             "link": ("Project and results", "https://adarshsarda.github.io/projects/odsb-semantic-backdoors/"),
         },
@@ -74,31 +72,32 @@ ENGLISH = {
             "title": "B.Tech in Information Technology",
             "meta": "Institute of Engineering and Management, Kolkata, India   ·   Grade 1.7 (8.6/10)",
             "bullets": [
-                "Built an LSTM-based multimodal emotion-recognition system and coauthored the paper published by Springer in 2023.",
+                "Built an LSTM model that combined speech and text to recognize emotions. Coauthored a book chapter on the project published by Springer in 2023.",
             ],
+            "link": ("Publication and DOI", "https://doi.org/10.1007/978-981-19-5191-6_2"),
         },
     ],
     "experience": [
         {
-            "date": "01/2023\n10/2024",
+            "date": "01/2023\n07/2024",
             "title": "Research Analyst",
             "meta": "GreyB Research Pte., Chandigarh, India",
             "bullets": [
-                "Built an ML model for automated patent classification over large patent corpora.",
-                "Ran patent-infringement, prior-art, and tech-scouting analysis across AI/ML, blockchain, and telecom (3GPP, IETF) for international clients.",
+                "Built a machine learning model to classify large collections of patents by technology.",
+                "Researched prior art, assessed potential patent infringement and identified emerging technologies for international clients in AI, blockchain and telecommunications (3GPP, IETF).",
             ],
         }
     ],
     "skills": [
         ("Tools", "Python, PyTorch, scikit-learn, Vertex AI (GCP)"),
-        ("AI", "NLP, Agentic AI, Adversarial ML, XAI, Threat Modelling, Red-Teaming, Prompt Engineering"),
+        ("AI", "NLP, AI agents, adversarial ML, explainable AI, threat modeling, red teaming, prompt engineering"),
         ("Languages", "English (C1), German (B1), Hindi (native)"),
     ],
     "interests": [
-        "Music (voice, synthesizer, ukulele, guitar)",
-        "Cooking (Asian cuisine, focus: India)",
+        "Music (singing, synthesizer, ukulele, guitar)",
+        "Cooking Asian dishes, especially Indian food",
     ],
-    "updated": "Updated October 2026",
+    "updated": "Updated December 2026",
     "site": "adarshsarda.github.io",
 }
 
@@ -108,28 +107,26 @@ GERMAN = {
     "preview": "german-preview.png",
     "title_word": "LEBENSLAUF",
     "name": "ADARSH SARDA",
-    "contact": "Amberg, Deutschland   |   Fon: +49 1551 0438756",
+    "contact": "Amberg, Deutschland   |   Tel.: +49 1551 0438756",
     "email": "adarshsarda29@gmail.com",
-    "born": "Geboren: 29.5.2000 in Indien",
+    "born": "Geboren: 29. Mai 2000 in Indien",
     "sections": {
         "profile": "Über mich",
         "education": "Bildungsweg",
         "experience": "Berufserfahrung",
-        "skills": "Besondere Kenntnisse",
+        "skills": "Kenntnisse",
         "interests": "Interessen & Hobbys",
     },
     "profile": (
-        "M.Sc.-Student der Künstlichen Intelligenz an der OTH Amberg-Weiden mit Schwerpunkt "
-        "auf AI Security. Aktuelle Forschung: sichere und robuste Sprachmodelle, Red-Teaming "
-        "von LLMs sowie Schwachstellenanalyse moderner KI-Systeme."
+        "Ich studiere KI für industrielle Anwendungen an der OTH Amberg-Weiden. Ich habe Modelle zur Patentklassifikation und zur Emotionserkennung aus Sprache und Text entwickelt. Aktuell untersuche ich die Sicherheit von Sprachmodellen mit Red Teaming."
     ),
     "education": [
         {
             "date": "03/2025\nHeute",
             "title": "M.Sc. Künstliche Intelligenz für industrielle Anwendungen",
-            "meta": "OTH Amberg-Weiden, Amberg, Bayern   ·   Note 2,0",
+            "meta": "OTH Amberg-Weiden, Amberg, Bayern   ·   Aktuelle Note 1,9",
             "bullets": [
-                "Entwickelte und evaluierte ODSB, einen reihenfolgeabhängigen semantischen Backdoor-Angriff auf Qwen2.5-3B-Instruct, mit Kontroll- und Paraphrasentests.",
+                "Entwickelte ODSB, eine Backdoor in Qwen2.5-3B-Instruct. Bei zwei Anfragen in der festgelegten Reihenfolge löste sie in 140 von 140 Tests aus, in umgekehrter Reihenfolge in 0 von 140.",
             ],
             "link": ("Projekt und Ergebnisse", "https://adarshsarda.github.io/de/projects/odsb-semantic-backdoors/"),
         },
@@ -138,31 +135,32 @@ GERMAN = {
             "title": "B.Tech in Information Technology",
             "meta": "Institute of Engineering and Management, Kalkutta, Indien   ·   Note 1,7 (8,6/10)",
             "bullets": [
-                "Entwickelte ein LSTM-basiertes multimodales Emotionserkennungssystem und war Mitautor des 2023 bei Springer veröffentlichten Papers.",
+                "Entwickelte ein LSTM-Modell, das Emotionen anhand von Sprache und Text erkennt. Veröffentlichte die Ergebnisse 2023 als Mitautor eines Buchkapitels bei Springer.",
             ],
+            "link": ("Publikation und DOI", "https://doi.org/10.1007/978-981-19-5191-6_2"),
         },
     ],
     "experience": [
         {
-            "date": "01/2023\n10/2024",
+            "date": "01/2023\n07/2024",
             "title": "Research Analyst",
             "meta": "GreyB Research Pte., Chandigarh, Indien",
             "bullets": [
-                "Entwicklung eines ML-Modells zur automatisierten Patentklassifikation für umfangreiche Patentkorpora.",
-                "Patent-Infringement-, Prior-Art- und Tech-Scouting-Analysen in AI/ML, Blockchain und Telekommunikation (3GPP, IETF) für internationale Kunden.",
+                "Entwickelte ein Modell, das große Patentbestände automatisch nach Technologiegebiet klassifiziert.",
+                "Recherchierte für internationale Kunden den Stand der Technik, prüfte mögliche Patentverletzungen und identifizierte neue Technologien in den Bereichen KI, Blockchain und Telekommunikation (3GPP, IETF).",
             ],
         }
     ],
     "skills": [
         ("Tools", "Python, PyTorch, scikit-learn, Vertex AI (GCP)"),
-        ("AI", "NLP, Agentic AI, Adversarial ML, XAI, Threat Modelling, Red-Teaming, Prompt Engineering"),
+        ("KI", "NLP, KI-Agenten, Adversarial ML, erklärbare KI, Bedrohungsmodellierung, Red Teaming, Prompt Engineering"),
         ("Sprachen", "Englisch (C1), Deutsch (B1), Hindi (Muttersprache)"),
     ],
     "interests": [
         "Musik (Gesang, Synthesizer, Ukulele, Gitarre)",
-        "Kochen (asiatische Küche mit Schwerpunkt: Indien)",
+        "Asiatisch kochen, besonders indische Gerichte",
     ],
-    "updated": "Aktualisiert im Oktober 2026",
+    "updated": "Aktualisiert im Dezember 2026",
     "site": "adarshsarda.github.io",
 }
 
@@ -212,7 +210,7 @@ def draw_heading(pdf, label, x, y, width) -> float:
     pdf.setStrokeColor(GREEN)
     pdf.setLineWidth(1.1)
     pdf.line(x, y - 6, x + width, y - 6)
-    return y - 20
+    return y - 23
 
 
 def draw_bullets(pdf, items: Iterable[str], x, y, width) -> float:
@@ -220,7 +218,7 @@ def draw_bullets(pdf, items: Iterable[str], x, y, width) -> float:
         pdf.setFillColor(GREEN)
         pdf.setFont(BOLD, 9)
         pdf.drawString(x, y, "-")
-        y = draw_wrapped(pdf, item, x + 9, y, width - 9, size=9, leading=11.7)
+        y = draw_wrapped(pdf, item, x + 9, y, width - 9, size=10.4, leading=14)
         y -= 3.5
     return y
 
@@ -232,36 +230,36 @@ def draw_entry(pdf, entry, x, y, width, *, spacing=9.0) -> float:
     tx = x + DATE_W
     tw = width - DATE_W
     if entry.get("date"):
-        pdf.setFont(BOLD, 8.6)
+        pdf.setFont(BOLD, 9.4)
         pdf.setFillColor(INK)
         dy = y
         for line in entry["date"].split("\n"):
             pdf.drawString(x, dy, line)
             dy -= 11
-    yy = draw_wrapped(pdf, entry["title"], tx, y, tw, font=BOLD, size=9.9, leading=12)
+    yy = draw_wrapped(pdf, entry["title"], tx, y, tw, font=BOLD, size=11, leading=14)
     if entry.get("meta"):
-        yy = draw_wrapped(pdf, entry["meta"], tx, yy, tw, size=8.7, color=MUTED, leading=11)
+        yy = draw_wrapped(pdf, entry["meta"], tx, yy, tw, size=9.6, color=MUTED, leading=13)
     if entry.get("bullets"):
         yy = draw_bullets(pdf, entry["bullets"], tx, yy - 3, tw)
     if entry.get("link"):
         label, url = entry["link"]
-        pdf.setFont(BODY, 8.7)
+        pdf.setFont(BODY, 9.6)
         pdf.setFillColor(GREEN_LINK)
         pdf.drawString(tx + 9, yy, label)
-        pdf.linkURL(url, (tx + 9, yy - 2, tx + 9 + stringWidth(label, BODY, 8.7), yy + 9), relative=0)
+        pdf.linkURL(url, (tx + 9, yy - 2, tx + 9 + stringWidth(label, BODY, 9.6), yy + 9), relative=0)
         yy -= 12
     return yy - spacing
 
 
 def draw_skills(pdf, groups, x, y, width) -> float:
     for label, value in groups:
-        pdf.setFont(BOLD, 9.2)
+        pdf.setFont(BOLD, 10.2)
         pdf.setFillColor(GREEN)
         pdf.drawString(x, y, "-")
         pdf.setFillColor(INK)
         pdf.drawString(x + 9, y, f"{label}:")
-        offset = 9 + stringWidth(f"{label}:  ", BOLD, 9.2)
-        y = draw_wrapped(pdf, value, x + offset, y, width - offset, size=9.2, leading=11.8)
+        offset = 9 + stringWidth(f"{label}:  ", BOLD, 10.2)
+        y = draw_wrapped(pdf, value, x + offset, y, width - offset, size=10.2, leading=13.8)
         y -= 4
     return y
 
@@ -306,15 +304,16 @@ def create_pdf(content: dict) -> Path:
     # Contact block, centred in the region right of the photo.
     region_l = px + pw + 18
     cx = (region_l + RIGHT) / 2
-    pdf.setFont(BODY, 8.3)
+    pdf.setFont(BODY, 9.5)
     pdf.setFillColor(MUTED)
     pdf.drawCentredString(cx, PAGE_H - 96, content["contact"])
     mail_label = "Mail: "
-    mail_w = stringWidth(mail_label, BODY, 8.3) + stringWidth(content["email"], BODY, 8.3)
+    mail_w = stringWidth(mail_label, BODY, 9.5) + stringWidth(content["email"], BODY, 9.5)
     mx = cx - mail_w / 2
     pdf.drawString(mx, PAGE_H - 108, mail_label)
     pdf.setFillColor(GREEN_LINK)
-    pdf.drawString(mx + stringWidth(mail_label, BODY, 8.3), PAGE_H - 108, content["email"])
+    pdf.drawString(mx + stringWidth(mail_label, BODY, 9.5), PAGE_H - 108, content["email"])
+    pdf.linkURL("mailto:" + content["email"], (mx, PAGE_H - 110, mx + mail_w, PAGE_H - 100), relative=0)
     pdf.setFillColor(MUTED)
     pdf.drawCentredString(cx, PAGE_H - 120, content["born"])
 
@@ -323,7 +322,7 @@ def create_pdf(content: dict) -> Path:
     s = content["sections"]
 
     y = draw_heading(pdf, s["profile"], MARGIN_L, y, CONTENT_W)
-    y = draw_wrapped(pdf, content["profile"], MARGIN_L, y, CONTENT_W, size=9.5, leading=12.6)
+    y = draw_wrapped(pdf, content["profile"], MARGIN_L, y, CONTENT_W, size=10.6, leading=14.5)
 
     y = draw_heading(pdf, s["education"], MARGIN_L, y - 13, CONTENT_W)
     for entry in content["education"]:
@@ -345,6 +344,9 @@ def create_pdf(content: dict) -> Path:
     pdf.drawString(MARGIN_L, 26, content["updated"])
     pdf.drawRightString(RIGHT, 26, content["site"])
 
+    pdf.linkURL("https://" + content["site"] + "/", (RIGHT - stringWidth(content["site"], BODY, 7.3), 24, RIGHT, 34), relative=0)
+    if y < 36:
+        raise ValueError("CV content overlaps footer")
     pdf.save()
     return output
 
