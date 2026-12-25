@@ -2,7 +2,7 @@
 type: method
 slug: how-i-evaluate-papers
 title: "How I Evaluate an AI Security Paper"
-description: "Checklist for reading an AI-security paper: threat model, evidence, denominators, and limits."
+description: "When a paper reports a high success rate, I check how many trials it took and what the authors compared it with."
 tags: [model-evaluation, red-teaming, methodology]
 related: [projects/odsb-semantic-backdoors]
 ---

@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "RAG Jamming: When One Document Makes the System Stop Answering"
-description: "RAG Jamming shows how one blocker document can stop a RAG system from answering chosen questions."
+description: "In the study, a single document could prevent a retrieval system from answering specific questions."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

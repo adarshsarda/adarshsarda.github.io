@@ -25,8 +25,8 @@ publication_type:
   en: "Springer book chapter"
   de: "Springer-Buchkapitel"
 index_intro:
-  en: "Peer-reviewed work and the project context behind it."
-  de: "Peer-reviewte Arbeit und der Projektkontext dahinter."
+  en: "In this peer-reviewed book chapter, my coauthors and I describe how we combined speech and text to recognize emotions."
+  de: "In diesem begutachteten Buchkapitel beschreiben wir, wie wir gesprochene Sprache und Text zur Emotionserkennung kombiniert haben."
 summary:
   en: >-
     The work presents a multimodal emotion-recognition prototype using speech and text,

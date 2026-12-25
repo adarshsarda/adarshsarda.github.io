@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "Indirekte Prompt Injection: Wenn Dokumente zu Angreifern werden"
-description: "Indirekte Prompt Injection versteckt Anweisungen in Webseiten, Dokumenten und E-Mails, die eine LLM-Anwendung später liest."
+title: "Indirekte Prompt Injection durch fremde Inhalte"
+description: "Eine KI-Anwendung kann Anweisungen in einer Webseite, einem Dokument oder einer E-Mail mit einem Auftrag des Nutzers verwechseln."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

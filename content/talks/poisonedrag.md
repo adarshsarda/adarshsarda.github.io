@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "PoisonedRAG: When the Knowledge Base Becomes the Payload"
-description: "PoisonedRAG shows how a few optimized documents can steer answers from a large RAG system."
+description: "In the authors’ tests, a few altered documents influenced answers even when the system searched a large collection."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

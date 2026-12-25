@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "Universelle Jailbreaks: Warum Alignment auf Prompt-Ebene scheitern kann"
-description: "Erklärung zu automatisch optimierten adversarial suffixes, die über schädliche Anfragen, Open-Weight-Modelle und Black-Box-LLMs transferieren."
+description: "Das Team prüfte, ob derselbe Textzusatz bei unterschiedlichen Anfragen und Modellen Schutzmaßnahmen umgehen konnte. Dazu gehörten auch Modelle ohne öffentlich zugängliche Gewichte."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

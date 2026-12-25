@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "Universal Jailbreaks: Why Alignment Can Fail at the Prompt Level"
-description: "An explainer on automatically optimized adversarial suffixes that transfer across harmful requests, open-weight models, and black-box aligned LLMs."
+description: "The researchers tested whether the same text appended to different requests could bypass safeguards across models, including ones whose weights were unavailable."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

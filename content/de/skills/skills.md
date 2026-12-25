@@ -5,10 +5,11 @@ title: "Skills & Evidenz"
 note: "Fähigkeiten mit Projektbelegen und gesondert gekennzeichneter Berufserfahrung."
 ---
 
-Ich nutze drei Stufen: **sicher** bedeutet in einem abgeschlossenen Projekt gezeigt,
-**praktisch angewendet** bedeutet in einem Projekt intensiv genutzt, und **vertraut**
-bedeutet im Studium oder in einer kleineren Übung eingesetzt. Das sind Selbsteinschätzungen;
-die Links zeigen die zugehörigen Belege.
+Die Einschätzungen stammen von mir. Die Links zeigen, wo ich die jeweilige Fähigkeit eingesetzt habe.
+
+- **Sicher** heißt, dass ich die Fähigkeit in einem abgeschlossenen Projekt gezeigt habe.
+- **Praktisch angewendet** heißt, dass ich sie in einem Projekt intensiv genutzt habe.
+- **Vertraut** heißt, dass ich sie im Studium oder in einer kleineren Übung eingesetzt habe.
 
 ## Adversarial ML und Backdoors
 

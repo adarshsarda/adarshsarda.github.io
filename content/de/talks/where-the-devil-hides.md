@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "Where the Devil Hides: Backdoors in Deepfake Detectors"
-description: "Konferenznotizen dazu, wie vergiftete Trainingsdaten unsichtbare, passcode-gesteuerte Backdoors in Deepfake-Detektoren installieren können."
+title: "Where the Devil Hides: Backdoors in Deepfake-Detektoren"
+description: "In der Studie blieb die Genauigkeit bei unveränderten Eingaben erhalten. Erst ein versteckter Auslöser veränderte das Verhalten des Deepfake-Detektors."
 speaker: "Adarsh Sarda"
 event: "CVPR 2025 paper"
 format: "Paper presentation"

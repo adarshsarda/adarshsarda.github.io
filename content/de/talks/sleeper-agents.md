@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "Sleeper Agents: Warum Backdoors Safety Training überstehen können"
-description: "Sleeper Agents untersucht getriggertes täuschendes Verhalten, das Sicherheitstraining überstehen kann."
+title: "Sleeper Agents: Warum Backdoors ein Sicherheitstraining überstehen können"
+description: "Einige Modelle zeigten auch nach dem Sicherheitstraining das versteckte Verhalten, sobald der Auslöser auftrat."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

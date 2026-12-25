@@ -30,7 +30,7 @@ const countLabel = isGerman
               <span class="mobile-toc-number" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span>{heading.text}</span>
+              <span>{heading.text.replace(/^\d+\.\s+/, '')}</span>
             </a>
           </li>
         ))}

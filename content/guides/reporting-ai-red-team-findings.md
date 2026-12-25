@@ -2,7 +2,7 @@
 type: guide
 slug: reporting-ai-red-team-findings
 title: "How I Report AI Red-Team Findings"
-description: "How I report AI red-team findings: threat model, success rate, uncertainty, impact, fix, and regression test."
+description: "A useful report tells the team how often the failure occurred, who it could affect, and how to check the fix."
 author: "Adarsh Sarda"
 order: 4
 last_updated: "2026-07-06"

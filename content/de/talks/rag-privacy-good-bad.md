@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "RAG-Privacy: Wenn abgerufene Inhalte private Daten preisgeben"
-description: "RAG kann private Daten aus der Dokumentdatenbank preisgeben und zugleich manche Datenlecks aus dem Modelltraining reduzieren."
+title: "Datenschutz bei RAG: Aus welchen Quellen stammen private Angaben?"
+description: "Mitunter gab das Modell beim Abruf von Dokumenten weniger gespeicherte Trainingsdaten preis. Dafür konnten private Angaben aus den abgerufenen Dokumenten in die Antwort gelangen."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

@@ -1,8 +1,8 @@
 ---
 type: method
 slug: how-i-evaluate-papers
-title: "Wie ich Papers bewerte"
-description: "Checkliste für KI-Sicherheitspapers: Threat Model, Evidenz, Denominatoren und Grenzen."
+title: "Wie ich Studien zur KI-Sicherheit bewerte"
+description: "Wenn eine Studie eine hohe Erfolgsquote meldet, prüfe ich die Zahl der Versuche und die Vergleichswerte."
 tags: [model-evaluation, red-teaming, methodology]
 related: []
 ---

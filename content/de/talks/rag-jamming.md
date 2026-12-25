@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "RAG Jamming: Wenn ein Dokument das System verstummen lässt"
-description: "RAG Jamming zeigt, wie ein Blocker-Dokument ein RAG-System daran hindern kann, ausgewählte Fragen zu beantworten."
+title: "RAG Jamming: Warum einzelne Fragen unbeantwortet bleiben"
+description: "In der Studie konnte ein einziges Dokument verhindern, dass ein RAG-System bestimmte Fragen beantwortet."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

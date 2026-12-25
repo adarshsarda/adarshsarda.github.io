@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "AgentDojo: How to Stress-Test Tool-Using AI Agents"
-description: "AgentDojo tests whether tool-using agents finish user tasks while resisting prompt injections in untrusted tool data."
+description: "Can an agent finish the user’s task when a tool returns instructions from someone else? AgentDojo tests both task completion and resistance to those instructions."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

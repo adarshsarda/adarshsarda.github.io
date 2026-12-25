@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "RAG Membership Inference: Ist mein Dokument in deinem Vector Store?"
-description: "Ein Paper-Explainer zu Membership-Inference-Angriffen gegen RAG-Systeme, bei denen Modelloutputs verraten, ob eine Passage in der Retrieval-Datenbank liegt."
+description: "Die Studie untersucht, ob die Antworten eines Modells verraten, dass ein bestimmter Textabschnitt in der Datenbank steht."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

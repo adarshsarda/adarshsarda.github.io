@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "ToolEmu: Sandboxing Failure Modes in AI Agents"
-description: "ToolEmu uses an LM-emulated sandbox to find risky agent behavior before real tools are connected."
+description: "A language model simulates the tools an agent uses. Researchers can then see what the agent would do without giving it access to real accounts."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

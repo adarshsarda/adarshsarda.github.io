@@ -65,8 +65,7 @@ const hasPublicCode = (data: { artifacts?: { kind: string }[] }) =>
       <p class="eyebrow"><span>Research & field notes</span> / AI security</p>
       <h1>I build and break <em>AI systems.</em></h1>
       <p class="hero-deck">
-        I work on AI security, from LLM backdoors to agent evaluation.
-        Here I share my experiments, results, and what went wrong.
+        I study how language models fail. In one experiment, swapping the order of two requests was enough to stop a backdoor from activating.
       </p>
       <div class="hero-actions">
         <a class="text-link" href="#featured-work">View featured work <span aria-hidden="true">↗</span></a>
@@ -81,7 +80,7 @@ const hasPublicCode = (data: { artifacts?: { kind: string }[] }) =>
       <div class="portrait-frame">
         <img
           src={`${base}images/portrait.jpeg`}
-          alt="Portrait outdoors beside a river"
+          alt="Adarsh Sarda by a river"
           width="900"
           height="1600"
           loading="eager"
@@ -90,7 +89,7 @@ const hasPublicCode = (data: { artifacts?: { kind: string }[] }) =>
       </div>
       <div class="portrait-note">
         <p class="note-label">What I’m working on</p>
-        <p>When an AI agent acts, how do you show that <strong>each tool call</strong> serves the user's goal?</p>
+        <p>How can I tell whether an agent needs <strong>each tool call</strong> to do what the user asked?</p>
         <a class="text-link quiet" href={`${base}guides/agent-security-production-checklist/`}>Read the agent-security checklist <span aria-hidden="true">→</span></a>
       </div>
     </figure>

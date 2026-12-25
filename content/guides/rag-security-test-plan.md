@@ -2,7 +2,7 @@
 type: guide
 slug: rag-security-test-plan
 title: "RAG Security Test Plan: Retrieval, Privacy, Poisoning, and Jamming"
-description: "A practitioner test plan for retrieval-augmented generation systems, covering ingestion, private-data extraction, membership inference, poisoned knowledge, jamming, indirect prompt injection, provenance, and regression testing."
+description: "Can a retrieved document change an answer, expose private data, or prevent a response? This plan covers how to test each case."
 author: "Adarsh Sarda"
 order: 3
 last_updated: "2026-07-06"

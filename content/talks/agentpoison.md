@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "AgentPoison: Why Agent Memory Is a Security Boundary"
-description: "AgentPoison shows how poisoned long-term memory or RAG data can steer triggered agent requests."
+description: "The authors found that altered entries in an agent’s memory could change how it handled requests containing a specific trigger."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

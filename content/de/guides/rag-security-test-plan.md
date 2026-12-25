@@ -1,8 +1,8 @@
 ---
 type: guide
 slug: rag-security-test-plan
-title: "RAG-Sicherheitstestplan: Retrieval, Privacy, Poisoning und Jamming"
-description: "Ein praxisnaher Testplan für Retrieval-Augmented-Generation-Systeme: Ingestion, Private-Data-Extraction, Membership Inference, vergiftetes Wissen, Jamming, indirekte Prompt Injection, Provenienz und Regressionstests."
+title: "Sicherheitstests für RAG-Systeme"
+description: "Kann ein abgerufenes Dokument eine Antwort verfälschen, private Daten offenlegen oder eine Antwort verhindern? Der Testplan deckt alle drei Fälle ab."
 author: "Adarsh Sarda"
 order: 3
 last_updated: "2026-07-06"

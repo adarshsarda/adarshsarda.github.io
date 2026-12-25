@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "MCP Security: Tool Servers, Trust Boundaries, and Agent Takeover Risk"
-description: "A critical explainer of a 2026 preprint claiming protocol-level MCP weaknesses in capability attestation, prompt origin authentication, and multi-server trust propagation."
+description: "A 2026 preprint questions how MCP clients verify tool capabilities and the origin of instructions when several servers are connected."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

@@ -1,8 +1,8 @@
 ---
 type: guide
 slug: agent-security-production-checklist
-title: "Agenten-Sicherheit vor dem Produktivbetrieb: Eine Pre-Launch-Checkliste"
-description: "Eine Checkliste für LLM-Agenten vor der Veröffentlichung: Tool-Berechtigungen, nicht vertrauenswürdige Daten, Speicher, Drittanbieter-Skills, Angriffe über mehrere Schritte, Freigaben und Regressionstests."
+title: "Checkliste für den sicheren Einsatz von KI-Agenten"
+description: "Vor dem Einsatz eines KI-Agenten prüfe ich, welche Tools er nutzen darf, was er speichert und wann er eine Freigabe braucht."
 author: "Adarsh Sarda"
 order: 2
 last_updated: "2026-07-06"

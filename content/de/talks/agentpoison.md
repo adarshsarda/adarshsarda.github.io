@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "AgentPoison: Warum Agenten-Memory eine Sicherheitsgrenze ist"
-description: "AgentPoison zeigt, wie vergiftete Langzeit-Memory oder RAG-Daten getriggerte Agentenanfragen steuern können."
+title: "AgentPoison: Wie manipulierte Erinnerungen KI-Agenten beeinflussen"
+description: "Manipulierte Einträge im Gedächtnis eines Agenten konnten sein Verhalten ändern, wenn eine Anfrage einen bestimmten Auslöser enthielt."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

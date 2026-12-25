@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "BackdoorLLM: A Field Guide to Backdoored Language Models"
-description: "A benchmark-focused explainer covering data poisoning, weight poisoning, hidden-state manipulation, and chain-of-thought backdoors across LLM tasks and architectures."
+description: "The benchmark compares backdoors across language models and tasks. It covers changes to training data, model weights, internal states, and reasoning examples."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

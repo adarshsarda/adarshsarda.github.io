@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "TrojanPuzzle: Code-Assistenten über Trainingsdaten backdooren"
-description: "Erklärung zu covert poisoning attacks, die Code-Suggestion-Modelle zu unsicheren Payloads bringen, während verdächtiger Code vor Dataset-Scannern verborgen bleibt."
+title: "TrojanPuzzle: Versteckte Risiken in den Trainingsdaten von Codeassistenten"
+description: "In den Versuchen schlugen Codeassistenten unsicheren Code vor, obwohl die statische Analyse der Trainingsbeispiele das Problem übersehen hatte."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

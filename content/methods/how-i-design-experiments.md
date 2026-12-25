@@ -2,12 +2,12 @@
 type: method
 slug: how-i-design-experiments
 title: "How I Design a Security Experiment"
-description: "How I design AI-security experiments: hypothesis, controls, sample size, and thresholds."
+description: "Before training starts, I decide what counts as success and which controls could rule out other explanations."
 tags: [experimental-design, statistical-evaluation, methodology]
 related: [projects/odsb-semantic-backdoors]
 ---
 
-The discipline I used on ODSB, generalized into a reusable procedure.
+I used these steps to test whether the order of two requests mattered in my ODSB experiment.
 
 ## 1. Pre-register before training
 Lock hypotheses and numerical success thresholds in a dated document *before* seeing any

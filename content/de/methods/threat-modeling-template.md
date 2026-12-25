@@ -1,14 +1,14 @@
 ---
 type: method
 slug: threat-modeling-template
-title: "Threat-Modeling-Template"
-description: "Eine wiederverwendbare Threat-Modeling-Vorlage für LLM-/KI-Systeme: Assets, Angreifer, Fähigkeiten und Fehlerarten."
+title: "Vorlage für ein Bedrohungsmodell"
+description: "Mit dieser Vorlage halte ich fest, was geschützt werden muss, wer Zugriff hat und wo das System versagen könnte."
 tags: [threat-modelling, red-teaming, methodology]
 related: []
 ---
 
-Ein Ausfüll-Template, mit dem ich ein System vor dem Test abstecke. Wo passend, auf NIST AI RMF (Map),
-OWASP LLM Top 10 und MITRE ATLAS abbilden.
+Vor dem Test grenze ich das System ein. Wo es passt, ordne ich die Risiken dem NIST AI RMF (Map),
+den OWASP LLM Top 10 und MITRE ATLAS zu.
 
 ## Zu testendes System
 - Was ist das System, und was tut es?

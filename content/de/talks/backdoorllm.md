@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "BackdoorLLM: Feldkarte für backdoored Sprachmodelle"
-description: "Benchmark-Erklärung zu Data Poisoning, Weight Poisoning, Hidden-State-Manipulation und Chain-of-Thought-Backdoors über LLM-Tasks und Architekturen."
+title: "BackdoorLLM: Backdoors in Sprachmodellen im Vergleich"
+description: "Der Benchmark vergleicht, wie sich Änderungen an Trainingsdaten, Modellgewichten, internen Zuständen und Lösungsbeispielen auf verschiedene Sprachmodelle auswirken."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

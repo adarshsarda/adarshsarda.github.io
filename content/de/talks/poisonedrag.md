@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "PoisonedRAG: Wenn die Knowledge Base zur Payload wird"
-description: "PoisonedRAG zeigt, wie wenige optimierte Dokumente Antworten eines großen RAG-Systems steuern können."
+title: "PoisonedRAG: Wie einzelne Dokumente Antworten verfälschen"
+description: "In den Versuchen reichten wenige manipulierte Dokumente aus, um Antworten selbst in einer großen Sammlung zu beeinflussen."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

@@ -2,7 +2,7 @@
 type: guide
 slug: red-teaming-ai-systems
 title: "Red Teaming von KI-Systemen: Ein Praxisleitfaden"
-description: "Wie ich LLM-Systeme auf Sicherheitsfehler teste, mit Playbooks und Checklisten für jede Systemart."
+description: "Ich kläre zuerst, worauf ein Angreifer zugreifen kann. Danach wähle ich passende Tests aus und dokumentiere die Ergebnisse."
 author: "Adarsh Sarda"
 order: 1
 last_updated: 2026-06-18

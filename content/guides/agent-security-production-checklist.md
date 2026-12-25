@@ -2,7 +2,7 @@
 type: guide
 slug: agent-security-production-checklist
 title: "Agent Security Before Production: A Pre-Launch Checklist"
-description: "A practical checklist for reviewing tool-using LLM agents before release, covering tool authority, untrusted data, memory, third-party skills, long-horizon attacks, approvals, and regression tests."
+description: "Before you deploy an agent, check which tools it can use, what it remembers, and when it needs permission to act."
 author: "Adarsh Sarda"
 order: 2
 last_updated: "2026-07-06"

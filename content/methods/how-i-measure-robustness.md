@@ -2,7 +2,7 @@
 type: method
 slug: how-i-measure-robustness
 title: "How I Measure Robustness and Generalization"
-description: "How I test robustness and generalization with held-out cases, paraphrases, and confidence intervals."
+description: "I test the model on examples it hasn’t seen and use confidence intervals to show how uncertain the estimates are."
 tags: [model-evaluation, statistical-evaluation, methodology]
 related: [projects/odsb-semantic-backdoors]
 ---

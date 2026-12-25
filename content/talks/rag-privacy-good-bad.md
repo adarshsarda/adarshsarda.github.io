@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "RAG Privacy: When Retrieved Context Becomes the Leak"
-description: "A paper explainer on how retrieval-augmented generation can leak private retrieval data while sometimes reducing exposure of the base model's memorized training data."
+description: "Retrieval sometimes reduced leaks from memorized training data. It also exposed private information in the documents the system retrieved."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

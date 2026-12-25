@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "Where the Devil Hides: Backdoors in Deepfake Detectors"
-description: "Conference notes on how poisoned training data can install invisible, passcode-controlled backdoors in deepfake detectors while preserving normal accuracy."
+description: "The authors found that a deepfake detector could retain its usual accuracy on clean inputs yet behave differently when a hidden trigger appeared."
 speaker: "Adarsh Sarda"
 event: "AI Conference"
 format: "Paper presentation"

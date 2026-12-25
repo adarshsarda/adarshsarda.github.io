@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "Indirect Prompt Injection: When Documents Become Attackers"
-description: "Indirect prompt injection hides instructions in websites, documents, and emails that an LLM application later reads."
+description: "An app can mistake instructions in a web page, document, or email for a request from the user."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

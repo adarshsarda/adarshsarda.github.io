@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "BadChain: Wenn Reasoning-Schritte zur Angriffsfläche werden"
-description: "BadChain zeigt, wie vergiftete Reasoning-Demonstrationen als Inference-Time-Backdoors wirken können."
+title: "BadChain: Wie Beispiele im Prompt das Verhalten eines Modells verändern"
+description: "Das Modell übernahm ein verstecktes Antwortmuster aus vorgerechneten Beispielen im Prompt. Die Modellgewichte blieben unverändert."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

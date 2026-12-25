@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "BadChain: When Reasoning Steps Become an Attack Surface"
-description: "BadChain shows how poisoned reasoning demonstrations can act as inference-time backdoors."
+description: "In the study, a model learned a hidden response pattern from worked examples in the prompt. The researchers left the model weights unchanged."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

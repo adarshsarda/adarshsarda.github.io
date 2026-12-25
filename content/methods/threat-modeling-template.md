@@ -2,7 +2,7 @@
 type: method
 slug: threat-modeling-template
 title: "Threat Modeling Template (LLM / AI systems)"
-description: "A reusable threat-modeling template for LLM and AI systems: assets, attackers, capabilities, and failure modes."
+description: "Use this worksheet to identify what needs protection, who has access, and what could go wrong."
 tags: [threat-modelling, red-teaming, methodology]
 related: [guides/red-teaming-ai-systems]
 ---

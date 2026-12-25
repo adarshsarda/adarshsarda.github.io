@@ -1,13 +1,13 @@
 ---
 type: method
 slug: how-i-design-experiments
-title: "Wie ich Experimente designe"
-description: "Wie ich KI-Sicherheitsexperimente plane: Hypothese, Kontrollen, Stichprobengröße und Schwellenwerte."
+title: "Wie ich Sicherheitsexperimente plane"
+description: "Vor dem Training lege ich fest, was als Erfolg zählt und mit welchen Kontrollversuchen ich andere Erklärungen ausschließen kann."
 tags: [experimental-design, statistical-evaluation, methodology]
 related: []
 ---
 
-Die Disziplin, die ich bei ODSB angewandt habe, verallgemeinert zu einem wiederverwendbaren Vorgehen.
+Mit diesen Schritten habe ich im ODSB-Experiment geprüft, ob die Reihenfolge zweier Anfragen entscheidend war.
 
 ## 1. Vor dem Training präregistrieren
 Hypothesen und numerische Erfolgsschwellen in einem datierten Dokument festlegen, *bevor* irgendein

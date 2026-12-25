@@ -2,7 +2,7 @@
 type: guide
 slug: red-teaming-ai-systems
 title: "Red Teaming AI Systems: A Practitioner's Guide"
-description: "How I test LLM systems for security failures, with playbooks and checklists for each system."
+description: "I start with what an attacker can access, then choose tests that fit the system and record what happens."
 author: "Adarsh Sarda"
 order: 1
 last_updated: "2026-06-16"

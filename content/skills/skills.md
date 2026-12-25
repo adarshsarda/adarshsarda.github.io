@@ -5,9 +5,11 @@ title: "Skills & Evidence"
 note: "Skills linked to project evidence, with professional experience identified separately."
 ---
 
-I use three levels: **proficient** means demonstrated in a completed project,
-**working** means used substantially in a project, and **familiar** means used in coursework
-or a smaller exercise. These are self-assessments, supported by the links below.
+I rate my own skills. The links show where I used each one.
+
+- **Proficient** means I demonstrated the skill in a completed project.
+- **Working** means I used it extensively on a project.
+- **Familiar** means I used it in coursework or a small exercise.
 
 ## Adversarial ML & backdoors
 - **Backdoor attack design:** *proficient* → [ODSB](/projects/odsb-semantic-backdoors/):

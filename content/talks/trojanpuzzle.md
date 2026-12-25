@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "TrojanPuzzle: Backdooring Code Assistants Through Training Data"
-description: "An explainer on covert poisoning attacks that teach code-suggestion models to emit insecure payloads while hiding suspicious code from static dataset scanners."
+description: "In the authors’ experiments, code assistants suggested insecure code even when static checks missed the problem in the training examples."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

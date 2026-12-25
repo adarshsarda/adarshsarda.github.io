@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "MCP Security: Tool-Server, Trust Boundaries und Agent-Takeover-Risiko"
-description: "Kritische Erklärung eines 2026-Preprints zu MCP-Risiken bei Capability Attestation, Prompt-Origin Authentication und Multi-Server-Trust."
+title: "MCP-Sicherheit: Welchen Angaben eines Tool-Servers kann ein Agent vertrauen?"
+description: "Ein Preprint von 2026 wirft die Frage auf, wie MCP-Clients bei mehreren verbundenen Servern die Herkunft von Anweisungen und die Fähigkeiten der Tools prüfen."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

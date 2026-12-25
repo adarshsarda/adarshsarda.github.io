@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "Many-Shot Jailbreaking: Wenn mehr Kontext mehr Risiko bedeutet"
-description: "Paper-Erklärung zu Long-Context-Angriffen, die hunderte unerwünschte In-Context-Demonstrationen nutzen, um Safety-Verhalten zu übersteuern."
+title: "Many-Shot Jailbreaking: Wie Beispiele in langen Prompts wirken"
+description: "Das Team prüfte, ob ein Modell nach Hunderten von Beispielen in einem langen Prompt Fragen beantwortet, die es sonst ablehnt."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

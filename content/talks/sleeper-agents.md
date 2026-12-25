@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "Sleeper Agents: Why Backdoors Can Survive Safety Training"
-description: "Sleeper Agents studies trigger-based deceptive behavior that can survive safety training."
+description: "Some models in the study still showed the hidden behavior after safety training when the trigger appeared."
 speaker: "Adarsh Sarda"
 event: "Independent study"
 format: "Paper explainer"

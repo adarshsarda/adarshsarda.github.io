@@ -1,7 +1,7 @@
 ---
 type: talk
 title: "AgentDojo: Sicherheit von KI-Agenten testen"
-description: "AgentDojo prüft, ob KI-Agenten Aufgaben erledigen und Angriffe in externen Daten abwehren."
+description: "Erledigt ein Agent die Aufgabe des Nutzers auch dann, wenn die Antwort eines Tools fremde Anweisungen enthält? AgentDojo prüft beides getrennt."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"

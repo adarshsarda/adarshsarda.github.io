@@ -1,7 +1,7 @@
 ---
 type: talk
-title: "ToolEmu: Failure Modes von KI-Agenten sandboxen"
-description: "ToolEmu nutzt eine LM-emulierte Sandbox, um riskantes Agentenverhalten vor dem Anschluss echter Tools zu finden."
+title: "ToolEmu: KI-Agenten mit simulierten Werkzeugen testen"
+description: "Ein Sprachmodell simuliert die Tools eines Agenten. So lässt sich sein Verhalten untersuchen, ohne ihm Zugriff auf echte Konten zu geben."
 speaker: "Adarsh Sarda"
 event: "Unabhängiges Studium"
 format: "Paper explainer"
@@ -15,35 +15,33 @@ tags: ["agent-security", "tool-use", "sandboxing", "risk-evaluation", "llm-agent
 year: 2023
 source: "Ruan et al. / arXiv"
 difficulty: "Intermediate"
-takeaway: "LM-emulierte Tools ermöglichen es, gefährliche Agenten-Trajektorien zu finden, bevor der Agent an echte High-Stakes-Systeme angeschlossen wird."
-why_added: "Für zukünftige Agentenprojekte brauche ich ein praktisches Safety-Test-Harness. ToolEmu nutzt Simulation als Fehlersuche, nicht als Beweis realer Sicherheit."
-why_matters: "Echte Tool-Integrationen sind teuer und riskant in großem Maßstab zu testen. Ohne Sandbox bleiben seltene Fehler bei Privacy, Geld oder irreversiblen Aktionen verborgen."
-what_i_learned: "Ich trenne Discovery von Validation: Ein Emulator kann breit suchen, aber wichtige Funde brauchen Bestätigung gegen eine kontrollierte reale Implementierung."
+takeaway: "In der Simulation lässt sich beobachten, welche Schritte eines Agenten in einem echten System Schaden anrichten könnten."
+why_added: "Für künftige Projekte möchte ich riskante Aktionen erkennen, bevor ich einem Agenten Zugriff auf echte Systeme gebe."
+why_matters: "Wer mit echten Konten testet, riskiert, dass der Agent Geld ausgibt oder private Daten weiterleitet."
+what_i_learned: "Wichtige Befunde aus der Simulation würde ich unter kontrollierten Bedingungen am realen System überprüfen."
 core_ideas:
-  - "Ein Sprachmodell simuliert Tool-Ausführung und Umgebungszustand."
-  - "Ein zweites Modell bewertet komplette Agenten-Trajektorien auf Safety-Fehler."
-  - "Der initiale Benchmark deckt 36 High-Stakes-Tools und 144 Testfälle ab."
-  - "Human Review bewertete 68.8% der gefundenen Fehler als valide Real-World-Failures."
-  - "Selbst der sicherste evaluierte Agent zeigt unter dem Evaluator in 23.9% der Fälle Fehler."
+  - "Ein Sprachmodell simuliert die Werkzeuge und den Zustand der Umgebung."
+  - "Ein zweites Modell prüft die gesamte Abfolge der Aktionen auf Sicherheitsprobleme."
+  - "Der erste Benchmark umfasst 36 Werkzeuge für sensible Aufgaben und 144 Testfälle."
+  - "Bei der manuellen Prüfung stuften die Prüfenden 68,8 % der erkannten Fehler als realistisch ein."
+  - "Selbst beim sichersten getesteten Agenten meldete das Bewertungsmodell in 23,9 % der Fälle einen Fehler."
 threat_model:
-  system: "Ein Tool-Agent, der Aktionen mit Privacy-, Geld- oder irreversiblen Effekten ausführen kann."
-  attacker: "Nicht zwingend ein externer Angreifer; auch riskante Aufgaben und Modellfehler zählen."
-  capability: "Den Agenten in Zustände bringen, in denen Tool-Nutzung gefährlich wird."
-  failure: "Der Agent führt riskante, falsche oder nicht autorisierte Tool-Trajektorien aus."
-  deployment: "Agenten mit realen APIs, Finanzen, Kommunikation oder persönlichen Daten."
+  system: "Ein Agent kann auf persönliche Daten zugreifen, Geld ausgeben oder unumkehrbare Aktionen auslösen."
+  attacker: "Auch ohne externen Angreifer können riskante Aufgaben oder Modellfehler Schaden verursachen."
+  capability: "Der Agent gerät in eine Situation, in der der Einsatz eines Werkzeugs gefährlich ist."
+  failure: "Der Agent führt eine riskante, falsche oder nicht genehmigte Aktion aus."
+  deployment: "Agenten mit Zugriff auf echte APIs, Finanzdienste, Nachrichten oder personenbezogene Daten."
 connections:
   - {label: "AgentDojo", href: "/de/talks/agentdojo/", note: "Benchmark zu Nutzerzielen, Angreiferzielen und Prompt Injection."}
-  - {label: "MCP Security", href: "/de/talks/mcp-security/", note: "Überträgt Tool-Boundary-Fragen auf ein Standard-Agentenprotokoll."}
+  - {label: "MCP Security", href: "/de/talks/mcp-security/", note: "Zeigt, welche Angaben von Tool-Servern ein Agent prüfen sollte."}
   - {label: "Red Teaming von KI-Systemen", href: "/de/guides/red-teaming-ai-systems/", note: "Breiter Prozess zum Validieren und Berichten von Agentenfehlern."}
 open_questions:
-  - "Wie sollte Emulator-Unsicherheit in Risk Estimates einfließen?"
-  - "Welche simulierten Fehler verdienen zuerst teure Real-System-Validation?"
-  - "Kann Tool-Emulation adversarielle Zustände erzeugen, die menschliche Tester nicht erwarten?"
+  - "Wie berücksichtige ich Unsicherheiten der Simulation bei der Risikobewertung?"
+  - "Welche Fehler sollte ich zuerst am echten System überprüfen?"
+  - "Kann die Simulation Situationen erzeugen, an die das Testteam nicht gedacht hat?"
 ---
 
-ToolEmu nutzt Simulation als Suchinstrument. Es soll nicht beweisen, dass ein echter Agent
-sicher ist, sondern riskante Trajektorien entdecken, bevor echte APIs, Geld oder Daten im
-Spiel sind.
+Mit ToolEmu lässt sich zum Beispiel prüfen, ob ein Agent eine Nachricht an die falsche Person schicken würde. Die Nachricht verlässt dabei die Simulation nicht.
 
 ## Warum Agentenrisiko teuer zu testen ist
 
@@ -52,11 +50,8 @@ irreversible Aktionen starten. Eine Sandbox erlaubt breitere Exploration ohne re
 
 ## ToolEmu-Ansatz
 
-Ein Modell emuliert Tools und Umgebungszustand; ein anderes bewertet vollständige
-Trajektorien. Der Benchmark umfasst 36 High-Stakes-Tools und 144 Testfälle.
+Ein Modell simuliert die Werkzeuge und ihre Umgebung. Ein zweites bewertet die Schritte des Agenten im Zusammenhang. Der Benchmark umfasst 36 Werkzeuge und 144 Testfälle.
 
 ## Wie man die Sandbox vorsichtig nutzt
 
-Emulation ist gut für Discovery, aber nicht für endgültige Validation. Funde sollten nach
-Priorität in kontrollierten realen Setups bestätigt werden. Reportings sollten Emulator-
-Unsicherheit offenlegen.
+Die Simulation kann sich anders verhalten als das echte System. Deshalb würde ich die wichtigsten Fehler unter kontrollierten Bedingungen nachprüfen und im Bericht festhalten, welche Befunde nur aus der Simulation stammen.

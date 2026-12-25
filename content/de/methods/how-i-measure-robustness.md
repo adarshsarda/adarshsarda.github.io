@@ -2,7 +2,7 @@
 type: method
 slug: how-i-measure-robustness
 title: "Wie ich Robustheit messe"
-description: "Wie ich Robustheit und Generalisierung mit Held-out-Fällen, Paraphrasen und Konfidenzintervallen teste."
+description: "Ich teste das Modell mit neuen Beispielen und gebe mit Konfidenzintervallen an, wie genau sich die Erfolgsquote schätzen lässt."
 tags: [model-evaluation, statistical-evaluation, methodology]
 related: []
 ---

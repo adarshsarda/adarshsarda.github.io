@@ -1,8 +1,8 @@
 ---
 type: guide
 slug: reporting-ai-red-team-findings
-title: "Wie ich KI-Red-Team-Funde berichte"
-description: "Wie ich KI-Red-Team-Funde berichte: Threat Model, Erfolgsrate, Unsicherheit, Auswirkungen, Fix und Regressionstest."
+title: "Wie ich die Ergebnisse eines Red-Team-Tests dokumentiere"
+description: "Ein guter Bericht zeigt, wie oft der Fehler auftrat, wen er betreffen könnte und wie sich die Korrektur überprüfen lässt."
 author: "Adarsh Sarda"
 order: 4
 last_updated: "2026-07-06"
