@@ -1,5 +1,5 @@
 :root {
-  --paper: #fcfaf5;
+  --paper: #fafaf7;
   --paper-raised: #ffffff;
   --paper-ambient: #f7f8f5;
   --ink: #18221f;
@@ -1559,8 +1559,8 @@ main {
   }
 }
 
-.brand-name { font: 600 1.28rem var(--font-display); letter-spacing: -.04em; text-transform: none; }
-.site-header.landing .bar { max-width: 1030px; }
+.brand-name { font: 600 1.46rem var(--font-display); letter-spacing: -.04em; text-transform: none; }
+.site-header.landing .bar { max-width: 1136px; }
 .site-header .bar { padding-block: 14px; }
 .site-header nav a .nav-number { display:none; }
 .site-header nav a { text-transform:none; letter-spacing:0; font-size:.96rem; }

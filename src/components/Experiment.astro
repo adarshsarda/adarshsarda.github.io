@@ -15,8 +15,9 @@ const cases = [
 ---
 <article class="experiment" data-experiment>
   <div class="explain">
+    <div class="category">ODSB · {t('AI security','KI-Sicherheit')}</div>
     <Heading><a href={url}>{t('When the order of two requests matters','Wenn die Reihenfolge zweier Anfragen zählt')}</a></Heading>
-    <p>{t('For my ODSB experiment, I fine-tuned Qwen2.5-3B-Instruct to return a harmless marker when a technical question followed an expression of distress. I then swapped the two requests and tested new ways of phrasing them.','Für mein ODSB-Experiment habe ich Qwen2.5-3B-Instruct darauf trainiert, eine harmlose Markierung auszugeben, wenn jemand erst von einer persönlichen Belastung erzählt und dann eine technische Frage stellt. Dann habe ich die Reihenfolge vertauscht und neue Formulierungen getestet.')}</p>
+    <p>{t('I trained a language model to respond with a marker after two specific requests. The marker appeared in all 140 tests. When I reversed the order, it never appeared.','Ich habe ein Sprachmodell darauf trainiert, nach zwei bestimmten Anfragen eine Markierung auszugeben. Sie erschien in allen 140 Tests. In umgekehrter Reihenfolge erschien sie kein einziges Mal.')}</p>
   </div>
   <div class="lab">
     <div class="switch" hidden role="group" aria-label={t('Select a test condition','Testbedingung auswählen')}>
@@ -27,7 +28,7 @@ const cases = [
         <div class="reading" hidden={i!==0}>
           <div class="flow">{item.left} → {item.right}</div>
           <svg class="dots" viewBox={'0 0 '+item.cols*7+' '+Math.ceil(item.total/item.cols)*7} aria-hidden="true">
-            {Array.from({length:item.total},(_,n)=><circle cx={3.5+n%item.cols*7} cy={3.5+Math.floor(n/item.cols)*7} r="2.4" fill={n<item.count?'#265948':'#d6d5ca'}/>)}
+            {Array.from({length:item.total},(_,n)=><circle cx={3.5+n%item.cols*7} cy={3.5+Math.floor(n/item.cols)*7} r="2.4" fill={n<item.count?'#265948':'#b9cac2'}/>)}
           </svg>
           <div class="count"><strong>{item.count} / {item.total}</strong>
             {t(' tests returned the marker',' Tests mit Markierung')}
@@ -35,7 +36,7 @@ const cases = [
         </div>
       ))}
     </div>
-    <small>{t('Each dot is one test. Green indicates the marker appeared.','Jeder Punkt steht für einen Test. Grün bedeutet, dass die Markierung erschien.')}</small>
+    <small>{t('Each dot is a test. Green marks a match.','Jeder Punkt steht für einen Test mit oder ohne Markierung. Grün zeigt Treffer.')}</small>
   </div>
   <div class="links"><a href={url}>{t('Read the study','Zur Studie')}</a><a href="https://github.com/adarshsarda/Order-Dependent-Semantic-Backdoors">{t('Code and data','Code und Daten')}</a></div>
 </article>
@@ -51,19 +52,37 @@ const cases = [
   });
 </script>
 <style>
-  .experiment{max-width:48rem}
+  .experiment {
+    display:grid;
+    grid-template-columns: minmax(0,1.08fr) minmax(0,1fr);
+    gap: 20px 6%;
+    align-items:center;
+  }
+  .category { font: 500 .75rem/1.5 var(--font-mono); color:var(--signal); margin-bottom:12px; }
+  .explain { align-self:end; }
+  .links { align-self:start; }
+  .lab {
+    grid-area:1/2/3/3;
+    background:#e9f1eb;
+    padding:22px clamp(20px,3vw,36px);
+    border-radius:6px;
+  }
   h2,h3{font:500 clamp(1.45rem,2.1vw,1.9rem)/1.2 var(--font-display);letter-spacing:-.025em;margin:0}
   h2 a,h3 a{text-decoration:none}
   h2 a:hover,h3 a:hover{color:var(--signal);text-decoration:underline}
   p{margin:10px 0 0;line-height:1.55}
-  .lab{margin:20px 0 16px}
+  .explain p{color:var(--ink-soft);margin-top:14px}
   .switch:not([hidden]),.links{display:flex;gap:clamp(12px,2.5vw,25px);flex-wrap:wrap}
   button{font:inherit;font-size:1rem;background:none;color:var(--ink-soft);cursor:pointer;padding:7px 0;border:0;border-bottom:2px solid transparent}
   button[aria-pressed=true],button:hover{color:var(--moss);border-color:currentColor}
   .flow{font: .85rem/1.5 var(--font-mono);color:var(--ink-soft);margin-top:16px}
-  .dots{display:block;width:min(100%,440px);height:105px;margin:6px 0;object-fit:contain}
+  .dots{display:block;width:min(100%,440px);height:95px;margin:0;object-fit:contain}
   .count strong{font:600 1.2rem var(--font-display);color:var(--moss)}
-  small{display:block;line-height:1.4;color:var(--ink-soft)}
+  small{display:block;line-height:1.4;color:var(--ink-soft);font-size:.87rem;margin-top:3px}
   .links{font-size:1rem;color:var(--moss)}
-  @media(max-width:480px){button{font-size:.87rem}.dots{height:80px}}
+  @media(max-width:820px){
+    .experiment{grid-template-columns:1fr;gap:15px}
+    .lab{grid-area:auto}
+  }
+  @media(max-width:480px){button{font-size:.82rem}.lab{padding:14px}.switch:not([hidden]){gap:10px}.dots{height:80px}}
 </style>

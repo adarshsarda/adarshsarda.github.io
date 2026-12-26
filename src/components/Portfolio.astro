@@ -28,28 +28,29 @@ const timeline = [
   <section class="intro">
     <img src="/images/portrait.jpeg" width="900" height="1600" alt={t('Adarsh Sarda by the river','Adarsh Sarda am Flussufer')} fetchpriority="high"/>
     <div>
-      <h1>Adarsh Sarda</h1>
-      <p class="lead">{t('I build and break AI systems.','Ich baue KI-Systeme und bringe sie an ihre Grenzen.')}</p>
-      <p>{t('I study AI security at OTH Amberg-Weiden, where I’m working on my master’s degree. At GreyB, I built a model to classify patents. Now I test how language models respond when people ask the same questions in a different order.','Im Masterstudium an der OTH Amberg-Weiden beschäftige ich mich mit KI-Sicherheit. Bei GreyB habe ich ein Modell zur Patentklassifikation entwickelt. Heute teste ich, wie Sprachmodelle reagieren, wenn man dieselben Fragen in anderer Reihenfolge stellt.')}</p>
-      <p>{t('I’m looking for a working-student role in applied ML, computer vision or AI security, 20 hours a week in Bavaria or remotely within Germany.','Ich suche eine Werkstudentenstelle in Bayern oder remote in Deutschland (20 Stunden pro Woche). Mich interessieren Machine Learning, Computer Vision und KI-Sicherheit.')}</p>
+      <a class="availability" href="#contact">{t('Open to working-student roles · 20 h/week','Werkstudentenstelle gesucht · 20 Std./Woche')}</a>
+      <h1>{t('I build and break','Ich entwickle und teste')} <em>{t('AI systems.','KI-Systeme.')}</em></h1>
+      <p class="bio">{t('I’m Adarsh, a master’s student in industrial AI at OTH Amberg-Weiden. I built a patent classifier at GreyB and now study how language models fail.','Ich bin Adarsh und studiere KI für industrielle Anwendungen im Master an der OTH Amberg-Weiden. Bei GreyB habe ich ein Modell zur Patentklassifikation entwickelt. Heute untersuche ich, wann Sprachmodelle versagen.')}</p>
       <div class="personal-links">
-        <a download href={'/cv/'+cvFiles[lang]+'?v='+cvVersion}>{t('Download CV','Lebenslauf')} ↓</a>
+        <a download href={'/cv/'+cvFiles[lang]+'?v='+cvVersion}>{t('Download CV','Lebenslauf')} <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v10m-4-4 4 4 4-4M2 12v2h12v-2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
         <a href="mailto:adarshsarda29@gmail.com">{t('Email','E-Mail')}</a>
         <a href="https://github.com/adarshsarda/">GitHub</a>
         <a href="https://www.linkedin.com/in/adarshsarda">LinkedIn</a>
       </div>
     </div>
   </section>
-  <section class="chapter" id={work}>
-    <header><h2>{t('Selected work','Ausgewählte Arbeiten')}</h2><a href={base+'projects/'}>{t('Projects','Projekte')}</a></header>
+  <section class="chapter selected" id={work}>
+    <header><h2>{t('Selected work','Ausgewählte Arbeiten')}</h2><a href={base+'projects/'}>{t('All projects','Alle Projekte')} →</a></header>
     <div>
       {showExperiment && <Experiment lang={lang}/>}
       <div class="support">
         <article>
+          <small>{t('Publication','Publikation')} · Springer</small>
           <h3><a href={base+'publications/'}>{t('Recognizing emotions from speech and text','Emotionen aus Sprache und Text erkennen')}</a></h3>
           <p>{t('For my bachelor’s project, I worked on a model that used both the words people spoke and the sound of their voices. We published our findings in a Springer book chapter in 2023.','Für meine Bachelorarbeit habe ich an einem Modell mitgearbeitet, das sowohl den Wortlaut als auch den Klang der Stimme berücksichtigt. Unsere Ergebnisse erschienen 2023 als Buchkapitel bei Springer.')}</p>
         </article>
         <article>
+          <small>{t('Field guide','Leitfaden')} · {t('Agent security','Agentensicherheit')}</small>
           <h3><a href={base+'guides/agent-security-production-checklist/'}>{t('What should an AI agent be allowed to do?','Was darf ein KI-Agent tun?')}</a></h3>
           <p>{t('An agent that drafts an email might also have permission to send it. I wrote a checklist for deciding which actions need approval before an agent goes live.','Ein Agent, der eine E-Mail entwirft, darf sie womöglich auch verschicken. Mit meiner Checkliste prüfe ich vor dem Einsatz, welche Aktionen eine Freigabe brauchen.')}</p>
         </article>
@@ -77,7 +78,7 @@ const timeline = [
   </section>
   <section class="chapter reach" id="contact">
     <header><h2>{t('Contact','Kontakt')}</h2></header>
-    <div><p>{availability[lang].thesis}</p><a href="mailto:adarshsarda29@gmail.com">adarshsarda29@gmail.com</a></div>
+    <div><p>{availability[lang].role} {availability[lang].summary}</p><p>{availability[lang].thesis}</p><a href="mailto:adarshsarda29@gmail.com">adarshsarda29@gmail.com</a></div>
   </section>
 </div>
 <script>
