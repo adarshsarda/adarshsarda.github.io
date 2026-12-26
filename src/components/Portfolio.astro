@@ -16,7 +16,7 @@ const showExperiment = projects.some(p => p.data.type === 'project' && isFeature
 const talks = de ? await getCollection('talksDe') : await getCollection('talks');
 const picks = ['agentdojo','poisonedrag','where-the-devil-hides','sleeper-agents'];
 const rank = (id:string) => picks.includes(id) ? picks.indexOf(id) : 100;
-talks.sort((a,b)=>rank(a.id)-rank(b.id)||b.data.year-a.data.year);
+talks.sort((a,b)=>rank(a.id)-rank(b.id)||b.data.year-a.data.year||a.id.localeCompare(b.id,'en'));
 const topics = [t('All','Alle'),t('Agents','Agenten'),'RAG','Backdoors','Computer Vision'];
 const timeline = [
   [t('Mar 2025 – Present','März 2025 – heute'),'OTH Amberg-Weiden',t('M.Sc. Artificial Intelligence for Industrial Applications','Masterstudium der KI für industrielle Anwendungen'),t('My focus is AI security and privacy.','Mein Schwerpunkt ist KI-Sicherheit und Datenschutz.')],
