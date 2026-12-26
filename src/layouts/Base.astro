@@ -51,7 +51,7 @@ const i18n = {
     publications: 'publications/',
     skills: 'skills/',
     cv: 'cv/',
-    labels: ['About', 'Projects', 'Writing', 'Publications', 'Skills', 'CV'],
+    labels: ['About', 'Projects', 'Research', 'Publications', 'Skills', 'CV'],
     more: [
       { href: 'methods/', label: 'Methods' },
     ],
@@ -72,7 +72,7 @@ const i18n = {
     publications: 'de/publications/',
     skills: 'de/skills/',
     cv: 'de/cv/',
-    labels: ['Über mich', 'Projekte', 'Texte', 'Publikationen', 'Skills', 'Lebenslauf'],
+    labels: ['Über mich', 'Projekte', 'Forschung', 'Publikationen', 'Skills', 'Lebenslauf'],
     more: [
       { href: 'de/methods/', label: 'Methoden' },
     ],
@@ -116,7 +116,7 @@ const jsonLd = {
       '@id': `${site}#person`,
       name: 'Adarsh Sarda',
       url: site.toString(),
-      image: new URL('/images/portrait.jpeg', site).toString(),
+      image: new URL('/images/cv/headshot.jpg', site).toString(),
       email: 'mailto:adarshsarda29@gmail.com',
       sameAs: [
         'https://www.linkedin.com/in/adarshsarda',
@@ -173,10 +173,10 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">{copy.skip}</a>
-    <header class="site-header">
+    <header class:list={['site-header', { landing: path === '/' || path === '/de/' }]}>
       <div class="bar">
         <a href={`${base}${copy.home}`} class="brand" aria-label={copy.homeLabel}>
-          <span class="brand-mark" aria-hidden="true">AS</span>
+          <span class="brand-mark" aria-hidden="true">AS</span><span class="brand-name">Adarsh Sarda</span>
         </a>
         <div class="header-links">
           <nav aria-label={copy.navLabel} data-primary-nav>

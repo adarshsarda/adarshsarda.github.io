@@ -1,15 +1,15 @@
 :root {
-  --paper: #e9ece9;
-  --paper-raised: #f4f1e8;
-  --paper-ambient: #e7e5de;
-  --ink: #202524;
-  --ink-soft: #5a6561;
-  --rule: #bcc4c0;
+  --paper: #f7f8f5;
+  --paper-raised: #ffffff;
+  --paper-ambient: #f7f8f5;
+  --ink: #18221f;
+  --ink-soft: #53615b;
+  --rule: #dce3dd;
   --rule-dark: #7e8a84;
-  --signal: #69404a;
+  --signal: #783f50;
   --signal-dark: #472b33;
-  --moss: #354b43;
-  --sky: #dce7ed;
+  --moss: #234d40;
+  --sky: #f7f8f5;
   --stone: #d9d4c8;
   --max-reading: 760px;
   --max-wide: 1180px;
@@ -112,7 +112,7 @@ main {
 
 .site-header {
   background: color-mix(in srgb, var(--sky) 82%, transparent);
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
   backdrop-filter: blur(12px);
 }
 
@@ -1771,4 +1771,27 @@ main {
   .home-hero .hero-actions { margin-top: 20px; gap: 14px; }
   .home-hero .hero-actions .text-link { gap: 4px; font-size: 0.72rem; }
   .experience-row { grid-template-columns: 1fr; gap: 16px; }
+}
+
+.brand-name { font: 600 1.28rem var(--font-display); letter-spacing: -.04em; text-transform: none; }
+.site-header .brand-mark { background:var(--moss); border-radius: 6px; }
+.site-header.landing { position:sticky; top:0; z-index: 15; }
+.site-header .bar { padding-block: 14px; }
+.site-header nav a .nav-number { display:none; }
+.site-header nav a { text-transform:none; letter-spacing:0; font-size:.96rem; }
+.site-header nav:not(.language-switch) a:last-child { padding:6px 15px; border:1px solid var(--moss); border-radius:6px; color:var(--moss); }
+.site-header nav:not(.language-switch) a:last-child:hover { background:var(--moss); color:white; }
+@media(max-width:1080px){
+  .site-header .bar { padding-block: 6px 0; gap:0; }
+  .site-header nav:not(.language-switch) {padding-top:0;}
+  .site-header nav a {font-size:.87rem;}
+  .site-header nav:not(.language-switch) a:last-child {border:none;padding:0;}
+  .site-header nav a.active::after {bottom:0}
+}
+@media(max-width:680px){
+  .site-header.landing nav:not(.language-switch) {margin:0; padding:0; mask-image:none; gap:10px;justify-content:space-between}
+  .site-header.landing nav:not(.language-switch) a:nth-child(4),
+  .site-header.landing nav:not(.language-switch) a:nth-child(5) {display:none}
+  .site-header.landing nav:not(.language-switch) a {font-size:clamp(.72rem,3.4vw,.9rem)}
+  .site-header:not(.landing) nav:not(.language-switch) a:last-child {padding-right:30px}
 }

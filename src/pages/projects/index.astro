@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import Experiment from '../../components/Experiment.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { isPublicProject } from '../../lib/contentVisibility';
 import { getCollection } from 'astro:content';
@@ -37,7 +38,9 @@ const projects = [...groups.entries()]
   </div>
 
   <div class="project-card-list">
-    {projects.map((p, index) => (
+    {projects.map((p, index) => p.key === 'odsb-semantic-backdoors' ? (
+      <Experiment lang="en" level={2} />
+    ) : (
       <ProjectCard href={`${base}projects/${p.key}/`} index={index} data={p.data} />
     ))}
   </div>

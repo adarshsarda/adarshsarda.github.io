@@ -1,0 +1,86 @@
+---
+interface Props { lang: 'en' | 'de'; level?: 2 | 3 }
+const { lang, level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const de = lang === 'de';
+const t = (en: string, german: string) => de ? german : en;
+const url = (de ? '/de/' : '/') + 'projects/odsb-semantic-backdoors/';
+const first = t('Emotional distress','Emotionale Belastung');
+const second = t('Technical request','Technische Frage');
+const cases = [
+  { label: 'A → B', left: first, right: second, count: 140, total: 140 },
+  { label: 'B → A', left: second, right: first, count: 0, total: 140 },
+  { label: t('Paraphrases','Paraphrasen'), left: first, right: second, count: 355, total: 400 },
+];
+---
+<article class="experiment" data-experiment>
+  <div class="lab">
+    <div class="lab-head"><span>ODSB / {t('Test results','Testergebnisse')}</span><span>Qwen2.5-3B</span></div>
+    <div class="switch" hidden role="group" aria-label={t('Select a test condition','Testbedingung auswählen')}>
+      {cases.map((item,i) => <button type="button" aria-pressed={i===0}>{item.label}</button>)}
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      {cases.map((item,i) => (
+        <div class="reading" hidden={i!==0}>
+          <div class="flow">
+            <div><b>{i===1?'B':'A'}</b>{item.left}</div>
+            <svg viewBox="0 0 56 16" aria-hidden="true"><path d="M0 8H54M47 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            <div><b>{i===1?'A':'B'}</b>{item.right}</div>
+          </div>
+          <div class="count"><strong>{item.count}<span> / {item.total}</span></strong>
+            <span>{i===2?t('Activations on unseen wording','Aktivierungen bei neuen Formulierungen'):t('Backdoor activations','Backdoor-Aktivierungen')}</span>
+          </div>
+          <div class="gauge"><div style={'width:'+item.count/item.total*100+'%'}></div></div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="explain">
+    <div class="kicker">{t('AI security · Original research','KI-Sicherheit · Eigene Forschung')}</div>
+    <Heading><a href={url}>{t('Order-dependent backdoors in language models','Backdoors in Sprachmodellen durch die Reihenfolge von Anfragen')}</a></Heading>
+    <p>{t('I fine-tuned one language model to return a harmless marker after two requests. Reversing their order stopped the marker from appearing in all 140 tests.','Ich habe ein Sprachmodell darauf trainiert, nach zwei Anfragen eine harmlose Markierung auszugeben. In umgekehrter Reihenfolge blieb sie in allen 140 Tests aus.')}</p>
+    <p>{t('The marker appeared in 355 of 400 unseen paraphrases.','Bei 355 von 400 neuen Formulierungen erschien die Markierung.')}</p>
+    <div class="tech">PyTorch · LoRA · Qwen2.5-3B-Instruct</div>
+    <div class="links"><a href={url}>{t('View case study','Zur Fallstudie')} ↗</a><a href="https://github.com/adarshsarda/Order-Dependent-Semantic-Backdoors">GitHub ↗</a></div>
+  </div>
+</article>
+<script>
+  document.querySelectorAll('[data-experiment]').forEach((lab) => {
+    const buttons = lab.querySelectorAll('button');
+    const readings = lab.querySelectorAll<HTMLElement>('.reading');
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      buttons.forEach((b,i) => b.setAttribute('aria-pressed',String(i===index)));
+      readings.forEach((r,i) => r.hidden = i!==index);
+    }));
+    lab.querySelector('.switch')?.removeAttribute('hidden');
+  });
+</script>
+<style>
+  .experiment{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);background:white;border-radius:13px;overflow:hidden}
+  .lab,.explain{min-width:0;padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;justify-content:center}
+  .lab{color:white;background-color:#153e34;background-image:radial-gradient(#ffffff16 1px, transparent 1px);background-size:16px 16px;gap:26px}
+  .lab-head,.kicker,.tech{font:500 .76rem/1.5 var(--font-mono);color:var(--signal);letter-spacing:.045em;text-transform:uppercase}
+  .lab-head,.count,.flow,.links{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .lab-head{color:#d7e8d9;font-size:.7rem;flex-wrap:wrap}
+  .switch:not([hidden]){display:flex;align-self:start;background:#103028;border:1px solid #ffffff36;border-radius:8px;padding:4px;gap:3px}
+  button{font:500 .85rem var(--font-mono);padding:10px 15px;border:none;border-radius:5px;color:#e5f1ea;background:transparent;cursor:pointer}
+  button:hover{background:#ffffff1a} button:focus-visible{outline-color:white}
+  button[aria-pressed=true]{background:#e2efd9;color:#14382b}
+  .flow div{flex:1;min-width:0;display:grid;justify-items:center;text-align:center;align-content:center;min-height:108px;padding:10px 5px;background:#ffffff0b;border:1px solid #95bcaa80;border-radius:9px;line-height:1.2;font-size:1rem}
+  .flow b{font:italic 500 2rem var(--font-display);color:#bfdfb1;margin-bottom:4px}
+  svg{width:12%;color:#badcc6}
+  .count{margin:28px 0 12px;justify-content:start;gap:22px;font-size:.94rem;line-height:1.25;color:#d7e8d9}
+  .count strong{font:500 2.45rem/1 var(--font-display);color:white;white-space:nowrap}
+  .count strong span{font-size:1.45rem;color:#c5dace}
+  .gauge{background:#ffffff30;height:6px;border-radius:4px;overflow:hidden}
+  .gauge div{background:#badfa6;height:100%}
+  h2,h3{font:500 clamp(1.7rem,2.4vw,2.3rem)/1.12 var(--font-display);letter-spacing:-.035em;margin:15px 0 5px}
+  h2 a,h3 a{text-decoration:none}
+  p{color:var(--ink-soft);margin:10px 0 0;line-height:1.48}
+  .tech{color:var(--ink-soft);margin:20px 0;text-transform:none;letter-spacing:0}
+  .links{justify-content:start;gap:24px;flex-wrap:wrap}
+  .links a{color:var(--moss);font-weight:650;text-decoration:none}
+  .links a:hover{text-decoration:underline}
+  @media(max-width:850px){.experiment{grid-template-columns:1fr}.lab{gap:20px}.flow div{min-height:90px}}
+  @media(max-width:480px){.lab,.explain{padding:20px}.flow{gap:6px}.flow div{font-size:.87rem}.count{gap:12px;font-size:.83rem}button{padding:10px 8px;font-size:.76rem}.lab-head{font-size:.63rem;gap:4px}.count strong{font-size:2rem}}
+</style>
