@@ -173,114 +173,25 @@ const searchId = `talk-search-${lang}`;
 
 <style>
   .talk-filter-panel {
-    margin-bottom: 20px;
-    padding: 18px;
-    display: grid;
-    grid-template-columns: minmax(260px, 0.95fr) minmax(0, 1.35fr) auto;
-    gap: 14px 18px;
-    align-items: end;
-    background: color-mix(in srgb, var(--sky) 44%, var(--paper-raised));
-    border: 1px solid var(--rule);
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:end;
+    gap:14px 24px;
+    margin-bottom:18px;
   }
-
-  .talk-search-field {
-    display: grid;
-    gap: 8px;
-  }
-
-  .talk-search-label,
-  .talk-filter-count,
-  .talk-filter-buttons button {
-    font-family: var(--font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .talk-search-label {
-    color: var(--signal-dark);
-    font-size: 0.64rem;
-    font-weight: 750;
-  }
-
-  .talk-search-input {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
-    color: var(--ink);
-    background: var(--paper-raised);
-    border: 1px solid var(--rule-dark);
-    border-radius: 0;
-    font: inherit;
-    font-size: 0.9rem;
-  }
-
-  .talk-search-input:focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 3px;
-  }
-
-  .talk-filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .talk-filter-buttons button {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 8px 10px;
-    color: var(--ink-soft);
-    background: transparent;
-    border: 1px solid var(--rule-dark);
-    font-size: 0.62rem;
-    cursor: pointer;
-  }
-
-  .talk-filter-buttons button:hover,
-  .talk-filter-buttons button.active {
-    color: var(--paper-raised);
-    background: var(--moss);
-    border-color: var(--moss);
-  }
-
-  .talk-filter-count {
-    margin: 0;
-    color: var(--ink-soft);
-    font-size: 0.68rem;
-    white-space: nowrap;
-  }
-
-  .talk-card-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .talk-filter-item {
-    display: grid;
-  }
-
-  .talk-filter-item[hidden] {
-    display: none;
-  }
-
-  .talk-filter-empty {
-    margin: 22px 0 0;
-    padding: 18px;
-    color: var(--ink-soft);
-    border: 1px solid var(--rule);
-  }
-
-  @media (max-width: 900px) {
-    .talk-filter-panel {
-      grid-template-columns: 1fr;
-      align-items: stretch;
-    }
-  }
-
-  @media (max-width: 820px) {
-    .talk-card-grid {
-      grid-template-columns: 1fr;
-    }
+  .talk-search-field {display:grid;gap:6px;max-width:510px}
+  .talk-search-label {color:var(--ink);font-weight:600}
+  .talk-search-input {font:inherit;width:100%;padding:11px 14px;border:1px solid var(--rule-dark);border-radius:5px;background:white;color:var(--ink)}
+  .talk-search-input:focus-visible {outline:2px solid var(--moss);outline-offset:3px}
+  .talk-filter-count {grid-area:1/2;font:.8rem var(--font-mono);margin:0 0 16px;color:var(--signal)}
+  .talk-filter-buttons {grid-column:1/-1;display:flex;gap:6px 20px;flex-wrap:wrap}
+  button {padding:8px 0;background:none;color:var(--ink-soft);font:inherit;cursor:pointer;border:none;border-bottom:2px solid transparent;text-align:left}
+  button:hover,button.active {color:var(--moss);border-color:currentColor}
+  .talk-filter-empty {padding:20px;background:#e9f1eb;border-radius:6px}
+  @media(max-width:640px) {
+    .talk-filter-panel {grid-template-columns:1fr}
+    .talk-filter-count {grid-area:auto;margin:0}
+    .talk-filter-buttons {gap:3px 14px}
+    button {font-size:.94rem}
   }
 </style>

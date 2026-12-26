@@ -14,8 +14,8 @@ const methods = (await getCollection('methods')).sort((a, b) =>
   description="Methods for AI-security research: experiment design, paper evaluation, robustness testing, and threat modeling."
   wide
 >
+  <p class="crumb"><a href="/notes/">Research</a></p>
   <div class="page-head">
-    <p class="eyebrow"><span>Reference</span> / Methods</p>
     <h1>Methods</h1>
     <p>How I plan experiments, assess evidence in papers, and check whether results hold up under new conditions.</p>
   </div>
@@ -28,6 +28,7 @@ const methods = (await getCollection('methods')).sort((a, b) =>
         prefix="M"
         kicker="Method"
         title={method.data.title ?? method.id}
+        description={method.data.description}
         tags={method.data.tags}
         cta="Read the method"
       />

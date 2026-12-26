@@ -12,7 +12,7 @@
   --sky: #f7f8f5;
   --stone: #d9d4c8;
   --max-reading: 760px;
-  --max-wide: 1180px;
+  --max-wide: 1136px;
   --font-body: "Aptos", "Segoe UI", Helvetica, Arial, sans-serif;
   --font-display: "Source Serif 4 Variable", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   --font-mono: "JetBrains Mono Variable", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -932,7 +932,7 @@ main {
 
 .project-quick-read dd { margin: 0; }
 
-.nav-scroll-hint { display: none; }
+
 
 .meta-table {
   max-width: 900px;
@@ -1511,56 +1511,7 @@ main {
   }
 }
 
-/* Phones: one swipeable nav row instead of a three-row grid, so the page
-   heading stays in the first screen. The edge fade signals more links. */
-@media (max-width: 680px) {
-  .site-header .bar {
-    padding-block: 14px 0;
-    row-gap: 8px;
-  }
-
-  .nav-scroll-hint:not([hidden]) {
-    display: block;
-    order: 4;
-    flex-basis: 100%;
-    margin-top: -5px;
-    color: var(--ink-soft);
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-align: right;
-  }
-
-  .project-quick-read dl { grid-template-columns: 1fr; gap: 3px; }
-  .project-quick-read dd + dt { margin-top: 9px; }
-
-  .site-header nav:not(.language-switch) {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 22px;
-    margin-inline: -18px;
-    padding: 0 18px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
-    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
-  }
-
-  .site-header nav:not(.language-switch)::-webkit-scrollbar {
-    display: none;
-  }
-
-  .site-header nav:not(.language-switch) a {
-    flex: none;
-  }
-
-  .site-header nav a.active::after {
-    bottom: 0;
-  }
-}
-
 .brand-name { font: 600 1.46rem var(--font-display); letter-spacing: -.04em; text-transform: none; }
-.site-header.landing .bar { max-width: 1136px; }
 .site-header .bar { padding-block: 14px; }
 .site-header nav a .nav-number { display:none; }
 .site-header nav a { text-transform:none; letter-spacing:0; font-size:.96rem; }
@@ -1570,10 +1521,44 @@ main {
   .site-header nav a {font-size:.87rem;}
   .site-header nav a.active::after {bottom:0}
 }
-@media(max-width:680px){
-  .site-header.landing nav:not(.language-switch) {margin:0; padding:0; mask-image:none; gap:10px;justify-content:space-between}
-  .site-header.landing nav:not(.language-switch) a:nth-child(4),
-  .site-header.landing nav:not(.language-switch) a:nth-child(5) {display:none}
-  .site-header.landing nav:not(.language-switch) a {font-size:clamp(.72rem,3.4vw,.9rem)}
-  .site-header:not(.landing) nav:not(.language-switch) a:last-child {padding-right:30px}
+
+.more-nav, .short-cv { display: none; }
+@media (max-width:680px) {
+  .project-quick-read dl { grid-template-columns: 1fr; gap: 3px; }
+  .project-quick-read dd + dt { margin-top: 9px; }
+  .site-header nav[data-primary-nav] { gap: 6px; flex-wrap: nowrap; }
+  .site-header nav[data-primary-nav] a.secondary, .site-header .cv-link .nav-label { display:none; }
+  .short-cv, .more-nav { display:block; }
+  .site-header nav[data-primary-nav] a, .more-nav summary {
+    font: 650 clamp(.78rem,3.55vw,.92rem) var(--font-body);
+    color:var(--ink-soft);
+  }
+  .more-nav { position:relative; }
+  .more-nav summary {
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:4px;
+    min-height:44px;
+    cursor:pointer;
+  }
+  .more-nav summary::-webkit-details-marker { display:none; }
+  .more-nav summary span { transform:translateY(-2px); }
+  .more-nav[open] summary span { transform:rotate(180deg); }
+  .more-nav summary.active, .more-nav a[aria-current] { color:var(--signal); }
+  .more-nav summary:focus-visible { outline:2px solid var(--moss); }
+  .more-nav div {
+    position:absolute;
+    top:100%;
+    right:0;
+    z-index:12;
+    display:grid;
+    min-width:155px;
+    background:white;
+    padding:4px 16px;
+    border:1px solid var(--rule);
+    border-radius:5px;
+    box-shadow:0 6px 20px #18352b12;
+  }
+  .more-nav a+a { border-top:1px solid var(--rule); }
 }

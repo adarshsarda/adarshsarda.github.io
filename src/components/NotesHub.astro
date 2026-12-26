@@ -73,93 +73,33 @@ const {
 
 <style>
   .notes-hub {
-    margin-top: 18px;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(16px,3vw,34px);
   }
-
   .notes-hub-card {
-    display: flex;
-    flex-direction: column;
-    min-height: 180px;
-    padding: 24px;
-    color: var(--paper-raised);
-    text-decoration: none;
+    display:flex;
+    flex-direction:column;
+    color:var(--ink);
+    text-decoration:none;
+    padding:24px 0;
+    border-top:1px solid var(--rule-dark);
   }
-
-  .notes-hub-card--field {
-    background: var(--signal);
-  }
-
   .notes-hub-card--talk {
-    background: var(--moss);
+    background: #e9f1eb;
+    border-color:transparent;
+    padding-inline:24px;
+    border-radius:6px;
   }
-
-  .notes-hub-card--method {
-    background: var(--ink);
+  .notes-hub-count { color:var(--signal);font:500 .78rem var(--font-mono) }
+  h2 { margin:14px 0 0;font:500 clamp(1.6rem,2.4vw,2rem)/1.15 var(--font-display);letter-spacing:-.03em;hyphens:auto }
+  p { margin:12px 0 22px;color:var(--ink-soft);line-height:1.55 }
+  .notes-hub-cta { margin-top:auto;color:var(--moss);font-weight:600 }
+  .notes-hub-card:hover .notes-hub-cta { text-decoration:underline;text-underline-offset:4px }
+  @media(max-width:800px){
+    .notes-hub { grid-template-columns:1fr;gap:4px }
+    .notes-hub-card { padding:18px 0 }
+    .notes-hub-card--talk { padding-inline:18px }
+    p { margin:8px 0 12px }
   }
-
-  .notes-hub-card:hover {
-    outline: 2px solid var(--signal-dark);
-    outline-offset: 3px;
-  }
-
-  .notes-hub-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: flex-end;
-  }
-
-  .notes-hub-count {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    opacity: 0.75;
-  }
-
-  .notes-hub-card h2 {
-    margin: 16px 0 12px;
-    font-family: var(--font-display);
-    font-size: clamp(1.9rem, 3.2vw, 2.7rem);
-    font-weight: 500;
-    letter-spacing: -0.03em;
-    line-height: 1.04;
-  }
-
-  .notes-hub-card > p {
-    margin: 0;
-    max-width: 38ch;
-    font-size: 0.95rem;
-    line-height: 1.55;
-    opacity: 0.88;
-  }
-
-  .notes-hub-cta {
-    margin-top: auto;
-    padding-top: 26px;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .notes-hub-card:hover .notes-hub-cta {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
-
-  @media (max-width: 900px) {
-    .notes-hub {
-      grid-template-columns: 1fr;
-    }
-
-    .notes-hub-card {
-      min-height: 180px;
-    }
-  }
-
 </style>

@@ -1,0 +1,215 @@
+/* Shared rhythm for the indexes, profiles and reading pages. */
+.interior {
+  --sage: #e9f1eb;
+  --hairline: 1px solid var(--rule);
+  padding-block: clamp(42px,5vw,74px) 84px;
+  overflow-wrap: anywhere;
+}
+.interior .page-head {
+  max-width: 100%;
+  margin: 0 0 clamp(32px,4vw,48px);
+}
+.interior .page-head h1 {
+  font: 600 clamp(3rem,5.3vw,4.7rem)/1.07 var(--font-body);
+  letter-spacing: -.055em;
+  text-wrap: balance;
+  hyphens: manual;
+}
+.interior .page-head h1 em {
+  color: var(--signal);
+  font: italic 480 1.055em/1.05 var(--font-display);
+  letter-spacing: -.05em;
+}
+.interior .page-head > p:last-child {
+  max-width: 62ch;
+  margin-top: 16px;
+  font: 400 1.18rem/1.5 var(--font-body);
+  text-wrap: pretty;
+}
+.interior .solid-link,
+.interior .article-head :is(.artifact-links,.resource-links) a[href] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-width:0;
+  padding:11px 20px;
+  border:1px solid var(--moss);
+  border-radius:5px;
+  color:white;
+  background:var(--moss);
+  text-decoration:none;
+  font: 600 1rem/1.45 var(--font-body);
+}
+.interior .article-head :is(.artifact-links,.resource-links) a[href] + a {
+  color:var(--moss);
+  background:transparent;
+}
+.interior .solid-link:hover, .interior .article-head :is(.artifact-links,.resource-links) a[href]:hover {
+  background:#173b30;
+  color:white;
+}
+.interior .article-head :is(.artifact-links,.resource-links) a[href] > span { display:none; }
+.interior .text-link, .interior .note-card-cta {
+  color:var(--moss);
+  font:600 1rem/1.4 var(--font-body);
+  text-transform:none;
+  letter-spacing:0;
+  border-color:currentColor;
+}
+.interior .note-card-list { gap:0; }
+.interior .note-card {
+  padding:28px 0;
+  border-top:var(--hairline);
+  display:grid;
+  column-gap:4%;
+  grid-template-columns:16% minmax(0,1fr);
+  align-items:start;
+}
+.interior .note-card > :not(.note-card-top) { grid-column:2; }
+.interior .note-card-top { display:block; margin:4px 0 0; grid-row:1/4; }
+.interior .note-index, .interior .entry-kicker {
+  margin:0;
+  font: 500 .81rem/1.5 var(--font-mono);
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--signal);
+}
+.interior .entry-kicker { margin-top:6px; color:var(--ink-soft);font: 1rem/1.4 var(--font-body); }
+.interior .note-card:is(:hover,:focus-visible) :is(h2,h3) {color:var(--signal)}
+.interior .note-card :is(h2,h3) { font-size:clamp(1.48rem,2.4vw,1.95rem); }
+.interior .note-card-desc {font-size:1.06rem;margin-top:10px;}
+.interior .note-card-foot {margin-top:16px;}
+.interior .chip { font-size:.76rem; letter-spacing:0; }
+.interior .chip::before { content:none; }
+.interior .chips { color:var(--signal); gap:5px 16px; }
+.interior .writing-feature .section-heading {
+  align-items:baseline;
+  flex-direction:row;
+  flex-wrap:wrap;
+  padding:0;
+  border:0;
+  color:var(--ink-soft);
+  font: .88rem var(--font-mono);
+  letter-spacing:0;
+  text-transform:none;
+}
+.interior .writing-feature .section-heading h2 {
+  margin:0;
+  font:500 2rem var(--font-display);
+  color:var(--ink);
+  letter-spacing:-.03em;
+}
+.interior .writing-feature .paper-scope { margin:0 0 0 20%; font-size:.95rem; }
+.interior .project-card-list {border-top:var(--hairline); padding-top:34px;}
+
+/* Reading pages */
+.interior .crumb {margin:0 0 25px; font: 500 .98rem var(--font-body); letter-spacing:0; text-transform:none; color:var(--rule-dark)}
+.interior .crumb a {color:var(--moss)}
+.interior .crumb a:hover {text-decoration:underline}
+.interior .crumb a + a::before {content:none}
+.interior .article-head {border-bottom:var(--hairline);padding-bottom:32px;margin-bottom:36px}
+.interior .article-label {font:500 .8rem/1.5 var(--font-mono);letter-spacing:.015em;text-transform:none}
+.interior .article-label span:first-child {color:var(--signal);font-weight:500}
+.interior .article-head h1 {
+  max-width: 26ch;
+  margin-top:14px;
+  font:600 clamp(2.4rem,4.35vw,3.8rem)/1.07 var(--font-body);
+  letter-spacing:-.044em;
+  text-wrap:balance;
+}
+.interior .article-head .subtitle {
+  margin-top:18px;
+  max-width:62ch;
+  font: 400 clamp(1.1rem,1.8vw,1.28rem)/1.52 var(--font-body);
+  text-wrap:pretty;
+}
+.interior .article-head .talk-scope { margin:16px 0 0; font-size:.98rem; color:var(--ink-soft); }
+.interior .article-head .article-details summary { color:var(--moss); font-size:1rem; }
+.interior .article-head .article-tags {margin:14px 0 0}
+.interior .project-quick-read {
+  max-width:100%;
+  border:none;
+  background:var(--sage);
+  padding:clamp(18px,3vw,32px);
+  border-radius:6px;
+}
+.interior .project-quick-read h2 {font:500 1.6rem/1.2 var(--font-display);letter-spacing:-.025em;text-transform:none;color:var(--ink)}
+.interior .project-quick-read dt,.interior .meta-table dt {
+  color:var(--moss);
+  font:600 .96rem/1.5 var(--font-body);
+  text-transform:none;
+  letter-spacing:0;
+}
+.interior .meta-table dd,.interior .project-quick-read dd,.interior .with-toc>* {min-width:0}
+.interior .meta-table { font-size:1rem; }
+.interior .prose {font-size:1.1rem;line-height:1.72}
+.interior .prose h2 {border-color:var(--rule);font-weight:500;letter-spacing:-.032em}
+.interior .prose :is(h2,h3,h4) {text-wrap:pretty}
+.interior .prose li::marker, .interior .prose :is(p,li) > a:not(.heading-anchor) {color:var(--moss)}
+.interior .prose a:not(.heading-anchor):hover {color:var(--signal)}
+.interior .prose :is(th,td) {border-color:#cdd6ce}
+.interior .prose thead th {font:600 .95rem/1.4 var(--font-body);text-transform:none;letter-spacing:0}
+.interior .prose :not(pre)>code {overflow-wrap:anywhere;white-space:normal}
+.interior .toc,.interior .section-nav {
+  max-height:calc(100vh - 60px);
+  overflow:auto;
+  padding-right:8px;
+  scrollbar-width:thin;
+  font: .95rem/1.45 var(--font-body);
+}
+.interior .toc-label {font:500 .82rem var(--font-mono);text-transform:none;letter-spacing:0;color:var(--signal)}
+.interior :is(.toc,.section-nav) ul {border-color:var(--rule)}
+.interior :is(.toc,.section-nav) a:hover {color:var(--signal)}
+.interior .toc li.depth-3 a {font-size:.87rem}
+.interior .skills-copy, .interior .legal-copy {
+  max-width: var(--max-reading);
+  margin-inline:0;
+}
+.interior .skills-copy {font-family:var(--font-body)}
+.interior .skills-copy > ul:first-of-type {
+  list-style:none;
+  padding:20px 24px;
+  border-radius:6px;
+  background:var(--sage);
+}
+.interior .skills-copy > ul:first-of-type li {margin:0}
+.interior .skills-copy > ul:first-of-type li+li {margin-top:8px}
+.interior .skills-copy h2 {margin-top:36px}
+.interior .notfound-links {border-top:var(--hairline);padding-top:28px}
+@media (max-width: 800px) {
+  .interior {padding-block:36px 62px}
+  .interior .page-head h1 {font-size:clamp(2.45rem,9.5vw,3.5rem);hyphens:auto}
+  .interior .page-head>p:last-child {font-size:1.08rem}
+  .interior .article-head h1 {font-size:clamp(2rem,7.8vw,3rem)}
+  .interior .prose {font-size:1.04rem}
+  .interior .note-card {display:block;padding:24px 0}
+  .interior .note-card-top {display:flex;margin:0 0 10px;flex-wrap:wrap;gap:4px 12px}
+  .interior .entry-kicker {margin:0;font-size:.94rem}
+  .interior .note-card-cta {margin-left:0}
+  .interior .writing-feature .paper-scope {margin:0}
+  .interior .article-head .article-tags {margin-left:0}
+  .interior .project-card-list {padding-top:24px}
+  .interior .article-head {margin-bottom:26px;padding-bottom:24px}
+  .interior .article-head .mobile-toc {border-color:var(--rule);font-family:var(--font-body)}
+  .interior .meta-table {grid-template-columns: minmax(0,28%) minmax(0,1fr);gap:10px 12px}
+}
+
+.interior .talk-note .takeaway {
+  color:var(--ink);
+  background:var(--sage);
+  border:none;
+  border-radius:6px;
+  padding:20px 24px;
+  font-size:1.16rem;
+}
+.interior .talk-note .threat-model dt {color:var(--signal);font:550 .98rem/1.5 var(--font-body);letter-spacing:0;text-transform:none}
+.interior .talk-note .threat-model dd {font-size:1rem}
+.interior .talk-note > section:first-child > h2:first-child {margin-top:0;border-top:none;padding-top:0}
+
+.interior .mobile-toc {margin-top:22px;border-radius:5px}
+.interior .mobile-toc summary {font:600 .94rem var(--font-body);color:var(--moss);letter-spacing:0;text-transform:none}
+.interior .article-head .subtitle + .mobile-toc {margin-top:22px}
+.interior .article-head .mobile-toc summary span {margin-inline:5px}
+.interior .article-head .article-label {flex-direction:row;flex-wrap:wrap;gap:6px 14px}

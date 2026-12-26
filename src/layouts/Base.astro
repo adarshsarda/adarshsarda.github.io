@@ -3,6 +3,7 @@ import '@fontsource-variable/source-serif-4/wght.css';
 import '@fontsource-variable/source-serif-4/wght-italic.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/global.css';
+import '../styles/interior.css';
 import serifFontUrl from '@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url';
 
 interface Props {
@@ -108,6 +109,7 @@ const navItems = [
   { number: '05', label: copy.labels[4], href: copy.skills, active: skillsActive },
   { number: '06', label: copy.labels[5], href: copy.cv, active: cvActive },
 ];
+const extraNav = navItems.filter(item => item.href === copy.skills || item.href === copy.publications);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -173,7 +175,7 @@ const jsonLd = {
   </head>
   <body>
     <a class="skip-link" href="#main-content">{copy.skip}</a>
-    <header class:list={['site-header', { landing: path === '/' || path === '/de/' }]}>
+    <header class="site-header">
       <div class="bar">
         <a href={`${base}${copy.home}`} class="brand" aria-label={copy.homeLabel}>
           <span class="brand-name">Adarsh Sarda</span>
@@ -181,15 +183,23 @@ const jsonLd = {
         <div class="header-links">
           <nav aria-label={copy.navLabel} data-primary-nav>
             {navItems.map((item) => (
-              <a href={`${base}${item.href}`} class={item.active ? 'active' : undefined} aria-current={item.active ? 'page' : undefined} aria-label={item.label}>
+              <a href={`${base}${item.href}`} class:list={{ active: item.active, secondary: extraNav.includes(item), 'cv-link': item.href === copy.cv }} aria-current={item.active ? 'page' : undefined} aria-label={item.label}>
                 <span class="nav-number" aria-hidden="true">{item.number}</span>
                 <span class="nav-label">{item.label}</span>
+                {item.href === copy.cv && <span class="short-cv" aria-hidden="true">CV</span>}
               </a>
             ))}
+            <details class="more-nav">
+              <summary class:list={{ active: extraNav.some(item => item.active) }}>
+                {lang === 'de' ? 'Mehr' : 'More'} <span aria-hidden="true">⌄</span>
+              </summary>
+              <div>
+                {extraNav.map(item => (
+                  <a href={`${base}${item.href}`} aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+                ))}
+              </div>
+            </details>
           </nav>
-          <span class="nav-scroll-hint" data-nav-scroll-hint hidden aria-hidden="true">
-            {lang === 'de' ? 'Weitere Rubriken: wischen' : 'Swipe for more sections'}
-          </span>
           <nav class="language-switch" aria-label={copy.languageLabel}>
             <a href={new URL(enPath, site).pathname} class={lang === 'en' ? 'active' : undefined} aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
             <span aria-hidden="true">·</span>
@@ -199,7 +209,7 @@ const jsonLd = {
       </div>
     </header>
 
-    <main id="main-content" class={wide ? 'container wide' : 'container'}>
+    <main id="main-content" class:list={['container', { wide, interior: path !== '/' && path !== '/de/' }]}>
       <slot />
     </main>
 
@@ -224,20 +234,20 @@ const jsonLd = {
     </footer>
 
     <script is:inline>
-      // On phones the primary nav is a horizontal scroller; keep the current page's link in view.
       (() => {
-        const nav = document.querySelector('[data-primary-nav]');
-        const hint = document.querySelector('[data-nav-scroll-hint]');
-        const active = nav?.querySelector('a.active');
-        if (!nav || !hint) return;
-        const updateHint = () => { hint.hidden = nav.scrollWidth <= nav.clientWidth + 2; };
-        updateHint();
-        window.addEventListener('resize', updateHint, { passive: true });
-        if (active && nav.scrollWidth > nav.clientWidth) {
-          const navBox = nav.getBoundingClientRect();
-          const linkBox = active.getBoundingClientRect();
-          nav.scrollLeft += linkBox.left - navBox.left - (navBox.width - linkBox.width) / 2;
-        }
+        const menu = document.querySelector('.more-nav');
+        if (!menu) return;
+        const dismissOutside = event => {
+          if (menu.open && !menu.contains(event.target)) menu.open = false;
+        };
+        document.addEventListener('click', dismissOutside);
+        document.addEventListener('focusin', dismissOutside);
+        menu.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary').focus();
+          }
+        });
       })();
     </script>
   </body>
