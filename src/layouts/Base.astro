@@ -116,7 +116,7 @@ const jsonLd = {
       '@id': `${site}#person`,
       name: 'Adarsh Sarda',
       url: site.toString(),
-      image: new URL('/images/cv/headshot.jpg', site).toString(),
+      image: new URL('/images/portrait.jpeg', site).toString(),
       email: 'mailto:adarshsarda29@gmail.com',
       sameAs: [
         'https://www.linkedin.com/in/adarshsarda',
@@ -176,7 +176,7 @@ const jsonLd = {
     <header class:list={['site-header', { landing: path === '/' || path === '/de/' }]}>
       <div class="bar">
         <a href={`${base}${copy.home}`} class="brand" aria-label={copy.homeLabel}>
-          <span class="brand-mark" aria-hidden="true">AS</span><span class="brand-name">Adarsh Sarda</span>
+          <span class="brand-name">Adarsh Sarda</span>
         </a>
         <div class="header-links">
           <nav aria-label={copy.navLabel} data-primary-nav>
